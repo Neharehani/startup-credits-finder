@@ -115,35 +115,35 @@ const STARTUP_DEALS = [
   // ==========================================
   // 3. AI MODELS & FOUNDATION APIS
   // ==========================================
-  {
+ {
     id: 7,
-    company: "Anthropic Startup Program",
+    company: "Claude Startups (Anthropic)",
     category: "AI Models",
-    headline: "$25,000 in Claude API credits (VC-partnered)",
-    summary: "Grants $25K in Anthropic API credits valid for 1 year plus priority rate limits and technical office hours. Available to startups backed by partner VCs/accelerators.",
-    link: "https://www.anthropic.com/startups",
+    headline: "$1K API + 1 yr Claude Team (Bootstrapped) • up to $100K (VC-backed) [Cohort Full]",
+    summary: "Expanded Oct 2026 to include bootstrapped startups (<5 yrs old) with $1K Console API credits + 5 Claude Team seats for 1 yr, plus up to $100K via partner VCs. Note: Applications currently paused ('cohort full').",
+    link: "https://claude.com/programs/startups",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Provider page checked",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+    eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    maxNumericValue: 100000
+  },
+ {
+    id: 8,
+    company: "OpenAI for Startups",
+    category: "AI Models",
+    headline: "API credits + rate limit upgrades (Partner VC / Accelerator referral code required)",
+    summary: "No public self-serve application; exact dollar amount is unpublished (typically $1K–$2.5K+ via partner VCs like YC, Sequoia, a16z, Thrive). Bootstrapped founders can access OpenAI models via Microsoft Founders Hub instead.",
+    link: "https://openai.com/business/why-openai/startups/",
     verifiedDate: "2026-12-08",
     sourceStatus: "Provider page checked",
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Accelerator", "VC-backed"],
     eligibleRegions: ["Global", "Singapore", "India", "US"],
-    maxNumericValue: 25000
-  },
-  {
-    id: 8,
-    company: "OpenAI Startup Credits",
-    category: "AI Models",
-    headline: "Amount not published (VC-backed partners only)",
-    summary: "OpenAI's official page references VC-backed startup partnerships rather than a public self-serve dollar tier; third-party trackers report conflicting amounts.",
-    link: "https://openai.com/startups/",
-    verifiedDate: "2026-12-08",
-    sourceStatus: "Sources conflict",
-    cloudEcosystem: "All",
-    eligibleStages: ["Seed", "Series A"],
-    eligibleBacking: ["Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
-    maxNumericValue: 0
+    maxNumericValue: 2500
   },
   {
     id: 9,
