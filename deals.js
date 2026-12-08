@@ -49,11 +49,11 @@ const STARTUP_DEALS = [
   },
   {
     id: 4,
-    company: "Alibaba Cloud Startup Catalyst",
+    company: "Alibaba Cloud AI & Startup Catalyst",
     category: "Cloud",
-    headline: "$3K–$10K baseline • up to $120K via VC/ecosystem partner",
-    summary: "Strong APAC footprint (Singapore, SEA, India, China). Includes cloud infrastructure credits, technical architecture support, and Model Studio AI token allotments.",
-    link: "https://www.alibabacloud.com/startup",
+    headline: "Up to $120K cloud/AI credits + up to 2B free Model Studio tokens",
+    summary: "AI Catalyst program for unlisted AI-core startups (<10 yrs old) offers up to $120K in cloud/AI credits, up to 2B free Model Studio tokens, and 1:1 AI expert office hours (general Startup Catalyst also offers $1K funded baseline up to $120K; self-serve AI bundle starts at $200 + 70M tokens).",
+    link: "https://www.alibabacloud.com/en/startup/ai?_p_lc=1&rc=1",
     verifiedDate: "2026-12-08",
     sourceStatus: "Provider page checked",
     cloudEcosystem: "Alibaba Cloud",
@@ -164,8 +164,8 @@ const STARTUP_DEALS = [
     id: 9,
     company: "Alibaba Cloud Model Studio (Qwen API)",
     category: "AI Models",
-    headline: "1M free tokens per Qwen model + startup credit top-ups",
-    summary: "Hosted API access to Qwen-Max, Qwen-Plus, and Qwen-Coder via Singapore & international endpoints. New accounts get free token quotas per model family.",
+    headline: "1M free tokens per Qwen model (up to 2B tokens via AI Catalyst)",
+    summary: "Hosted API access to Qwen-Max, Qwen-Plus, and Qwen-Coder via Singapore & international endpoints. New accounts get 1M free tokens per model family, or up to 2B tokens under AI Catalyst.",
     link: "https://www.alibabacloud.com/product/modelstudio",
     verifiedDate: "2026-12-08",
     sourceStatus: "Provider page checked",
@@ -715,7 +715,7 @@ const STACKING_GUIDES = [
     steps: [
       "1. Start with Microsoft Founders Hub ($1K instant with no application, scaling to $5K after business verification for Azure + OpenAI API credits).",
       "2. Claim Google Cloud Start ($2,000 confirmed) or AWS Activate Founders ($1,000) for core production hosting and containers.",
-      "3. Use Alibaba Cloud Model Studio (1M free tokens per Qwen model) or DeepSeek API (5M free tokens) for low-cost background AI tasks.",
+      "3. Use Alibaba Cloud AI Catalyst / Model Studio (1M free tokens per Qwen model, or up to 2B tokens for AI-core startups) or DeepSeek API (5M free tokens) for low-cost AI workloads.",
       "4. Layer PostHog ($50K analytics credits) + Mixpanel ($145K event value) + Notion (3 months free Business Plan) so analytics and docs cost $0 in Year 1."
     ]
   },
