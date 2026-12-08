@@ -18,7 +18,7 @@
     <div class="mb-6">
       <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">Launchpad</h1>
       <p class="mt-2 text-sm sm:text-base text-gray-500 max-w-2xl leading-relaxed">
-        Credits, discounts and free plans for early-stage startups. Tell us about your company and see what you likely qualify for, how fresh each listing is, and which programs stack.
+        Credits, discounts and free plans for early-stage startups across APAC & global tech ecosystems. Browse all offers or filter by your startup profile.
       </p>
     </div>
 
@@ -37,17 +37,23 @@
     <!-- OFFERS VIEW -->
     <div id="offersView">
       
-      <!-- "Your profile" Matcher Box -->
+      <!-- Clean "Your profile" Filter Box -->
       <div class="bg-white border border-gray-200 rounded-xl p-5 mb-6 shadow-xs">
-        <div class="text-sm font-semibold text-gray-900 mb-4">Your profile</div>
+        <div class="flex items-center justify-between mb-4">
+          <span class="text-sm font-semibold text-gray-900">Filter by your profile (optional)</span>
+          <button onclick="resetProfile()" class="text-xs text-blue-600 hover:underline font-medium">
+            Reset all
+          </button>
+        </div>
         
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
           <div>
             <label class="block text-xs text-gray-500 mb-1">Stage</label>
-            <select id="profileStage" onchange="render()"
+            <select id="profileStage" onchange="handleStageChange()"
               class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="All" selected>All / Not specified</option>
               <option value="Idea / Pre-seed">Idea / Pre-seed</option>
-              <option value="Seed" selected>Seed</option>
+              <option value="Seed">Seed</option>
               <option value="Series A">Series A</option>
             </select>
           </div>
@@ -56,9 +62,10 @@
             <label class="block text-xs text-gray-500 mb-1">Backing</label>
             <select id="profileBacking" onchange="render()"
               class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="Bootstrapped" selected>Bootstrapped</option>
-              <option value="Accelerator">Accelerator</option>
-              <option value="VC-backed">VC-backed</option>
+              <option value="All" selected>All / Not specified</option>
+              <option value="Bootstrapped">Bootstrapped</option>
+              <option id="optAccelerator" value="Accelerator">Accelerator</option>
+              <option id="optVC" value="VC-backed">VC-backed</option>
             </select>
           </div>
 
@@ -66,35 +73,11 @@
             <label class="block text-xs text-gray-500 mb-1">Based in</label>
             <select id="profileRegion" onchange="render()"
               class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
-              <option value="Singapore" selected>Singapore</option>
-              <option value="Malaysia">Malaysia</option>
-              <option value="Southeast Asia">Southeast Asia (Other)</option>
+              <option value="All" selected>All / Global</option>
+              <option value="Southeast Asia">Southeast Asia</option>
               <option value="India">India</option>
-              <option value="US">United States</option>
-              <option value="Global">Other / Global</option>
             </select>
           </div>
-        </div>
-
-        <!-- Cloud Ecosystem Selector -->
-        <div class="flex flex-wrap items-center gap-2 pt-1">
-          <span class="text-xs text-gray-500 mr-1">Cloud you use:</span>
-          <button onclick="toggleCloud('AWS')" data-cloud="AWS"
-            class="cloud-pill px-3 py-1 rounded-md text-xs font-medium border border-gray-900 bg-gray-900 text-white transition">
-            AWS
-          </button>
-          <button onclick="toggleCloud('Google Cloud')" data-cloud="Google Cloud"
-            class="cloud-pill px-3 py-1 rounded-md text-xs font-medium border border-gray-900 bg-gray-900 text-white transition">
-            Google Cloud
-          </button>
-          <button onclick="toggleCloud('Azure')" data-cloud="Azure"
-            class="cloud-pill px-3 py-1 rounded-md text-xs font-medium border border-gray-900 bg-gray-900 text-white transition">
-            Azure
-          </button>
-          <button onclick="toggleCloud('Alibaba Cloud')" data-cloud="Alibaba Cloud"
-            class="cloud-pill px-3 py-1 rounded-md text-xs font-medium border border-gray-900 bg-gray-900 text-white transition">
-            Alibaba Cloud
-          </button>
         </div>
       </div>
 
@@ -103,7 +86,7 @@
         <div class="sm:col-span-3">
           <label class="block text-xs text-gray-500 mb-1">Search</label>
           <input type="text" id="searchInput" oninput="render()"
-            placeholder="Search providers, e.g. AWS, CRM, design..."
+            placeholder="Search providers, e.g. AWS, Claude, Singapore, CRM..."
             class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <div>
@@ -146,12 +129,42 @@
   <script src="deals.js"></script>
   <script>
     let selectedCategory = "All";
-    let selectedClouds = new Set(["AWS", "Google Cloud", "Azure", "Alibaba Cloud"]);
 
     const categories = [
       "All", "Cloud", "Databases", "Data & Analytics", "AI Models",
       "Dev Tools", "Security", "Sales & Support", "Finance & Legal", "Productivity", "Grants (Regional)"
     ];
+
+    function handleStageChange() {
+      const stage = document.getElementById("profileStage").value;
+      const backingSelect = document.getElementById("profileBacking");
+      const optAcc = document.getElementById("optAccelerator");
+      const optVC = document.getElementById("optVC");
+
+      if (stage === "Idea / Pre-seed") {
+        // Pre-seed companies aren't VC-backed or accelerator-graduated yet
+        optAcc.disabled = true;
+        optVC.disabled = true;
+        if (backingSelect.value === "Accelerator" || backingSelect.value === "VC-backed") {
+          backingSelect.value = "Bootstrapped";
+        }
+      } else {
+        optAcc.disabled = false;
+        optVC.disabled = false;
+      }
+      render();
+    }
+
+    function resetProfile() {
+      document.getElementById("profileStage").value = "All";
+      document.getElementById("profileBacking").value = "All";
+      document.getElementById("profileRegion").value = "All";
+      document.getElementById("optAccelerator").disabled = false;
+      document.getElementById("optVC").disabled = false;
+      document.getElementById("searchInput").value = "";
+      selectedCategory = "All";
+      render();
+    }
 
     function switchTab(tab) {
       const offersView = document.getElementById("offersView");
@@ -173,23 +186,6 @@
       }
     }
 
-    function toggleCloud(cloud) {
-      if (selectedClouds.has(cloud)) {
-        selectedClouds.delete(cloud);
-      } else {
-        selectedClouds.add(cloud);
-      }
-      document.querySelectorAll(".cloud-pill").forEach(btn => {
-        const c = btn.getAttribute("data-cloud");
-        if (selectedClouds.has(c)) {
-          btn.className = "cloud-pill px-3 py-1 rounded-md text-xs font-medium border border-gray-900 bg-gray-900 text-white transition";
-        } else {
-          btn.className = "cloud-pill px-3 py-1 rounded-md text-xs font-medium border border-gray-300 bg-white text-gray-600 transition";
-        }
-      });
-      render();
-    }
-
     function setCategory(cat) {
       selectedCategory = cat;
       render();
@@ -202,11 +198,21 @@
     }
 
     function checkEligibility(deal, stage, backing, region) {
-      const stageOk = deal.eligibleStages.includes(stage);
-      const backingOk = deal.eligibleBacking.includes(backing);
-      const regionOk = deal.eligibleRegions.includes("Global") || deal.eligibleRegions.includes(region);
-      const cloudOk = deal.cloudEcosystem === "All" || selectedClouds.has(deal.cloudEcosystem);
-      return stageOk && backingOk && regionOk && cloudOk;
+      const stageOk = stage === "All" || deal.eligibleStages.includes(stage);
+      const backingOk = backing === "All" || deal.eligibleBacking.includes(backing);
+
+      let regionOk = true;
+      if (region === "Southeast Asia") {
+        regionOk = deal.eligibleRegions.includes("Global") ||
+                   deal.eligibleRegions.includes("Southeast Asia") ||
+                   deal.eligibleRegions.includes("Singapore") ||
+                   deal.eligibleRegions.includes("Malaysia");
+      } else if (region === "India") {
+        regionOk = deal.eligibleRegions.includes("Global") ||
+                   deal.eligibleRegions.includes("India");
+      }
+
+      return stageOk && backingOk && regionOk;
     }
 
     function render() {
@@ -232,6 +238,7 @@
       const sortBy = document.getElementById("sortSelect").value;
       const freshOnly = document.getElementById("filterFreshOnly").checked;
       const showIneligible = document.getElementById("showIneligible").checked;
+      const hasActiveProfile = stage !== "All" || backing !== "All" || region !== "All";
 
       // Enrich deals with eligibility and age
       let enriched = STARTUP_DEALS.map(deal => {
@@ -267,8 +274,9 @@
         visibleDeals.sort((a, b) => a.ageDays - b.ageDays);
       }
 
-      document.getElementById("summaryCounter").textContent =
-        `${totalMatching} offers • ${eligibleCount} likely eligible`;
+      document.getElementById("summaryCounter").textContent = hasActiveProfile
+        ? `${totalMatching} offers • ${eligibleCount} likely eligible`
+        : `Showing all ${totalMatching} offers`;
 
       // Render Cards
       document.getElementById("cardsGrid").innerHTML = visibleDeals.map(deal => {
@@ -308,11 +316,13 @@
 
             <!-- Trust & Eligibility Badges -->
             <div class="flex flex-wrap gap-1.5 pt-2">
-              <span class="px-2 py-0.5 rounded text-[11px] font-medium ${
-                deal.isEligible ? "bg-emerald-50 text-emerald-700" : "bg-gray-100 text-gray-600"
-              }">
-                ${deal.isEligible ? "Likely eligible" : "Likely ineligible"}
-              </span>
+              ${hasActiveProfile ? `
+                <span class="px-2 py-0.5 rounded text-[11px] font-medium ${
+                  deal.isEligible ? "bg-emerald-50 text-emerald-700" : "bg-gray-100 text-gray-600"
+                }">
+                  ${deal.isEligible ? "Likely eligible" : "Likely ineligible"}
+                </span>
+              ` : ""}
 
               <span class="px-2 py-0.5 rounded text-[11px] font-medium ${freshBadgeClass}">
                 ${freshLabel}
@@ -321,12 +331,6 @@
               <span class="px-2 py-0.5 rounded text-[11px] font-medium ${sourceBadgeClass}">
                 ${deal.sourceStatus}
               </span>
-
-              ${deal.cloudEcosystem !== "All" ? `
-                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-700">
-                  ${deal.cloudEcosystem}
-                </span>
-              ` : ""}
             </div>
           </a>
         `;
