@@ -3,11 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Launchpad — Startup Credits & Discounts</title>
+  <title>Launchpad — Startup Credits & Discounts | Created & maintained by Neha Rehani</title>
+  <meta name="author" content="Neha Rehani" />
+  <meta name="description" content="A curated, verified directory of cloud, AI, SaaS, and regional startup credits across Southeast Asia, India, and global tech ecosystems. Created & maintained by Neha Rehani." />
+  <meta property="og:title" content="Launchpad — Startup Credits & Discounts (Created & maintained by Neha Rehani)" />
+  <meta property="og:description" content="Filter verified cloud, AI, SaaS, and APAC/India startup credits by stage, funding, and region—with transparent freshness and cohort status tags." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://neharehani.github.io/startup-credits-finder/" />
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
   <style>
     body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; color: #111827; }
+    .font-status { font-family: 'JetBrains Mono', monospace; }
   </style>
 </head>
 <body class="min-h-screen flex flex-col">
@@ -16,9 +23,14 @@
     
     <!-- Header -->
     <div class="mb-6">
-      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">Launchpad</h1>
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">Launchpad</h1>
+        <span class="text-xs font-medium text-gray-500 bg-white border border-gray-200 px-3 py-1 rounded-full">
+          Created &amp; maintained by Neha Rehani
+        </span>
+      </div>
       <p class="mt-2 text-sm sm:text-base text-gray-500 max-w-2xl leading-relaxed">
-        Credits, discounts and free plans for early-stage startups across APAC & global tech ecosystems. Browse all offers or filter by your startup profile.
+        Credits, discounts and free plans for early-stage startups across APAC &amp; global tech ecosystems. Browse all offers or filter by your startup profile.
       </p>
     </div>
 
@@ -110,6 +122,10 @@
           Verified in last 90 days only
         </label>
         <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input type="checkbox" id="hideClosed" onchange="render()" class="rounded border-gray-300 text-blue-600">
+          Hide temporarily closed
+        </label>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
           <input type="checkbox" id="showIneligible" onchange="render()" class="rounded border-gray-300 text-blue-600">
           Show likely ineligible
         </label>
@@ -125,6 +141,14 @@
     <div id="guidesView" class="hidden space-y-4"></div>
 
   </main>
+
+  <!-- Footer Attribution -->
+  <footer class="border-t border-gray-200 bg-white mt-12">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
+      <p class="font-medium text-gray-700">Created &amp; maintained by Neha Rehani</p>
+      <p>Always verify terms, validity windows, and eligibility directly on each provider's official page.</p>
+    </div>
+  </footer>
 
   <script src="deals.js"></script>
   <script>
@@ -161,6 +185,7 @@
       document.getElementById("optAccelerator").disabled = false;
       document.getElementById("optVC").disabled = false;
       document.getElementById("searchInput").value = "";
+      document.getElementById("hideClosed").checked = false;
       selectedCategory = "All";
       render();
     }
@@ -236,6 +261,7 @@
       const query = document.getElementById("searchInput").value.toLowerCase().trim();
       const sortBy = document.getElementById("sortSelect").value;
       const freshOnly = document.getElementById("filterFreshOnly").checked;
+      const hideClosed = document.getElementById("hideClosed").checked;
       const showIneligible = document.getElementById("showIneligible").checked;
       const hasActiveProfile = stage !== "All" || backing !== "All" || region !== "All";
 
@@ -243,19 +269,22 @@
       let enriched = STARTUP_DEALS.map(deal => {
         const ageDays = daysSince(deal.verifiedDate);
         const isEligible = checkEligibility(deal, stage, backing, region);
-        return { ...deal, ageDays, isEligible };
+        const isClosed = deal.applicationStatus === "Temporarily Closed";
+        return { ...deal, ageDays, isEligible, isClosed };
       });
 
-      // Apply category & search & freshness filters
+      // Apply category, search, freshness, and closed filters
       enriched = enriched.filter(d => {
         const catMatch = selectedCategory === "All" || d.category === selectedCategory;
         const searchMatch = !query ||
           d.company.toLowerCase().includes(query) ||
           d.headline.toLowerCase().includes(query) ||
           d.summary.toLowerCase().includes(query) ||
-          d.category.toLowerCase().includes(query);
+          d.category.toLowerCase().includes(query) ||
+          (d.closedNote && d.closedNote.toLowerCase().includes(query));
         const freshMatch = !freshOnly || d.ageDays <= 90;
-        return catMatch && searchMatch && freshMatch;
+        const closedMatch = !hideClosed || !d.isClosed;
+        return catMatch && searchMatch && freshMatch && closedMatch;
       });
 
       const eligibleCount = enriched.filter(d => d.isEligible).length;
@@ -264,10 +293,11 @@
       // Hide ineligible unless checked
       let visibleDeals = showIneligible ? enriched : enriched.filter(d => d.isEligible);
 
-      // Sort (prioritize region-specific matches when a region is selected)
+      // Sort (prioritize open offers & region-specific matches under Best match)
       if (sortBy === "best") {
         visibleDeals.sort((a, b) => {
           if (b.isEligible !== a.isEligible) return b.isEligible - a.isEligible;
+          if (a.isClosed !== b.isClosed) return a.isClosed - b.isClosed;
           if (region !== "All") {
             const aRegional = !a.eligibleRegions.includes("Global") ? 1 : 0;
             const bRegional = !b.eligibleRegions.includes("Global") ? 1 : 0;
@@ -301,9 +331,13 @@
           ? "bg-amber-50 text-amber-700"
           : "bg-emerald-50 text-emerald-700";
 
+        const cardStyle = deal.isClosed
+          ? "bg-orange-50/40 border-orange-200 hover:border-orange-400"
+          : "bg-white border-gray-200 hover:border-blue-400";
+
         return `
           <a href="${deal.link}" target="_blank" rel="noopener noreferrer"
-             class="block bg-white border border-gray-200 rounded-xl p-5 hover:border-blue-400 hover:shadow-sm transition flex flex-col justify-between">
+             class="block border rounded-xl p-5 hover:shadow-sm transition flex flex-col justify-between ${cardStyle}">
             <div>
               <div class="flex items-start justify-between gap-2 mb-2">
                 <h2 class="text-base font-bold text-gray-900">${deal.company}</h2>
@@ -312,7 +346,18 @@
                 </span>
               </div>
 
-              <div class="text-lg font-bold text-gray-900 leading-snug mb-2">
+              ${deal.isClosed ? `
+                <div class="mb-3 px-3 py-2 rounded-lg bg-orange-100/80 border border-orange-200">
+                  <div class="font-status text-[11px] font-semibold uppercase tracking-wider text-orange-800">
+                    Temporarily Closed • Revisit Later
+                  </div>
+                  <p class="text-xs text-orange-900/90 mt-0.5 leading-snug">
+                    ${deal.closedNote}
+                  </p>
+                </div>
+              ` : ""}
+
+              <div class="text-lg font-bold ${deal.isClosed ? "text-gray-700" : "text-gray-900"} leading-snug mb-2">
                 ${deal.headline}
               </div>
 
@@ -323,6 +368,12 @@
 
             <!-- Trust & Eligibility Badges -->
             <div class="flex flex-wrap gap-1.5 pt-2">
+              ${deal.isClosed ? `
+                <span class="font-status px-2 py-0.5 rounded text-[11px] font-semibold bg-orange-100 text-orange-800">
+                  Closed for now
+                </span>
+              ` : ""}
+
               ${hasActiveProfile ? `
                 <span class="px-2 py-0.5 rounded text-[11px] font-medium ${
                   deal.isEligible ? "bg-emerald-50 text-emerald-700" : "bg-gray-100 text-gray-600"
