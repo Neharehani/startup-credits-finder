@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Launchpad — Startup Credits & Discounts</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    body { font-family: 'Inter', sans-serif; background-color: #FAFAFA; color: #111827; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <main class="max-w-5xl mx-auto px-4 sm:px-6 py-10 w-full flex-1">
+    
+    <!-- Header -->
+    <div class="mb-6">
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight text-gray-900">Launchpad</h1>
+      <p class="mt-2 text-sm sm:text-base text-gray-500 max-w-2xl leading-relaxed">
+        Credits, discounts and free plans for early-stage startups. Tell us about your company and see what you likely qualify for, how fresh each listing is, and which programs stack.
+      </p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="border-b border-gray-200 mb-6 flex gap-6">
+      <button id="tabOffers" onclick="switchTab('offers')"
+        class="pb-3 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 transition">
+        Offers
+      </button>
+      <button id="tabGuides" onclick="switchTab('guides')"
+        class="pb-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-800 transition">
+        Stacking guides
+      </button>
+    </div>
+
+    <!-- OFFERS VIEW -->
+    <div id="offersView">
+      
+      <!-- "Your profile" Matcher Box -->
+      <div class="bg-white border border-gray-200 rounded-xl p-5 mb-6 shadow-xs">
+        <div class="text-sm font-semibold text-gray-900 mb-4">Your profile</div>
+        
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 mb-4">
+          <div>
+            <label class="block text-xs text-gray-500 mb-1">Stage</label>
+            <select id="profileStage" onchange="render()"
+              class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="Idea / Pre-seed">Idea / Pre-seed</option>
+              <option value="Seed" selected>Seed</option>
+              <option value="Series A">Series A</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-500 mb-1">Backing</label>
+            <select id="profileBacking" onchange="render()"
+              class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="Bootstrapped" selected>Bootstrapped</option>
+              <option value="Accelerator">Accelerator</option>
+              <option value="VC-backed">VC-backed</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs text-gray-500 mb-1">Based in</label>
+            <select id="profileRegion" onchange="render()"
+              class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+              <option value="Singapore" selected>Singapore</option>
+              <option value="India">India</option>
+              <option value="US">United States</option>
+              <option value="Global">Other / Global</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Cloud Ecosystem Selector -->
+        <div class="flex flex-wrap items-center gap-2 pt-1">
+          <span class="text-xs text-gray-500 mr-1">Cloud you use:</span>
+          <button onclick="toggleCloud('AWS')" data-cloud="AWS"
+            class="cloud-pill px-3 py-1 rounded-md text-xs font-medium border border-gray-900 bg-gray-900 text-white transition">
+            AWS
+          </button>
+          <button onclick="toggleCloud('Google Cloud')" data-cloud="Google Cloud"
+            class="cloud-pill px-3 py-1 rounded-md text-xs font-medium border border-gray-900 bg-gray-900 text-white transition">
+            Google Cloud
+          </button>
+          <button onclick="toggleCloud('Azure')" data-cloud="Azure"
+            class="cloud-pill px-3 py-1 rounded-md text-xs font-medium border border-gray-900 bg-gray-900 text-white transition">
+            Azure
+          </button>
+          <button onclick="toggleCloud('Alibaba Cloud')" data-cloud="Alibaba Cloud"
+            class="cloud-pill px-3 py-1 rounded-md text-xs font-medium border border-gray-900 bg-gray-900 text-white transition">
+            Alibaba Cloud
+          </button>
+        </div>
+      </div>
+
+      <!-- Search & Sort Row -->
+      <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 mb-4">
+        <div class="sm:col-span-3">
+          <label class="block text-xs text-gray-500 mb-1">Search</label>
+          <input type="text" id="searchInput" oninput="render()"
+            placeholder="Search providers, e.g. AWS, CRM, design..."
+            class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block text-xs text-gray-500 mb-1">Sort</label>
+          <select id="sortSelect" onchange="render()"
+            class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
+            <option value="best">Best match</option>
+            <option value="value">Highest max value</option>
+            <option value="newest">Recently verified</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Category Pills -->
+      <div id="categoryPills" class="flex flex-wrap gap-2 mb-4"></div>
+
+      <!-- Checkboxes & Counter -->
+      <div class="flex flex-wrap items-center gap-5 text-xs text-gray-600 mb-2">
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input type="checkbox" id="filterFreshOnly" onchange="render()" class="rounded border-gray-300 text-blue-600">
+          Verified in last 90 days only
+        </label>
+        <label class="inline-flex items-center gap-1.5 cursor-pointer">
+          <input type="checkbox" id="showIneligible" onchange="render()" class="rounded border-gray-300 text-blue-600">
+          Show likely ineligible
+        </label>
+      </div>
+      <div id="summaryCounter" class="text-xs text-gray-500 mb-5"></div>
+
+      <!-- Cards Grid -->
+      <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+
+    </div>
+
+    <!-- STACKING GUIDES VIEW -->
+    <div id="guidesView" class="hidden space-y-4"></div>
+
+  </main>
+
+  <script src="deals.js"></script>
+  <script>
+    let selectedCategory = "All";
+    let selectedClouds = new Set(["AWS", "Google Cloud", "Azure", "Alibaba Cloud"]);
+
+    const categories = [
+      "All", "Cloud", "Databases", "Data & Analytics", "AI Models",
+      "Dev Tools", "Security", "Sales & Support", "Finance & Legal", "Productivity", "Grants (Regional)"
+    ];
+
+    function switchTab(tab) {
+      const offersView = document.getElementById("offersView");
+      const guidesView = document.getElementById("guidesView");
+      const tabOffers = document.getElementById("tabOffers");
+      const tabGuides = document.getElementById("tabGuides");
+
+      if (tab === "offers") {
+        offersView.classList.remove("hidden");
+        guidesView.classList.add("hidden");
+        tabOffers.className = "pb-3 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 transition";
+        tabGuides.className = "pb-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-800 transition";
+      } else {
+        offersView.classList.add("hidden");
+        guidesView.classList.remove("hidden");
+        tabGuides.className = "pb-3 text-sm font-semibold border-b-2 border-blue-600 text-blue-600 transition";
+        tabOffers.className = "pb-3 text-sm font-medium border-b-2 border-transparent text-gray-500 hover:text-gray-800 transition";
+        renderGuides();
+      }
+    }
+
+    function toggleCloud(cloud) {
+      if (selectedClouds.has(cloud)) {
+        selectedClouds.delete(cloud);
+      } else {
+        selectedClouds.add(cloud);
+      }
+      document.querySelectorAll(".cloud-pill").forEach(btn => {
+        const c = btn.getAttribute("data-cloud");
+        if (selectedClouds.has(c)) {
+          btn.className = "cloud-pill px-3 py-1 rounded-md text-xs font-medium border border-gray-900 bg-gray-900 text-white transition";
+        } else {
+          btn.className = "cloud-pill px-3 py-1 rounded-md text-xs font-medium border border-gray-300 bg-white text-gray-600 transition";
+        }
+      });
+      render();
+    }
+
+    function setCategory(cat) {
+      selectedCategory = cat;
+      render();
+    }
+
+    function daysSince(dateStr) {
+      const then = new Date(dateStr);
+      const now = new Date();
+      return Math.floor((now - then) / (1000 * 60 * 60 * 24));
+    }
+
+    function checkEligibility(deal, stage, backing, region) {
+      const stageOk = deal.eligibleStages.includes(stage);
+      const backingOk = deal.eligibleBacking.includes(backing);
+      const regionOk = deal.eligibleRegions.includes("Global") || deal.eligibleRegions.includes(region);
+      const cloudOk = deal.cloudEcosystem === "All" || selectedClouds.has(deal.cloudEcosystem);
+      return stageOk && backingOk && regionOk && cloudOk;
+    }
+
+    function render() {
+      // Render Category Pills
+      document.getElementById("categoryPills").innerHTML = categories.map(cat => {
+        const active = cat === selectedCategory;
+        return `
+          <button onclick="setCategory('${cat}')"
+            class="px-3.5 py-1.5 rounded-full text-xs font-medium transition ${
+              active
+                ? "bg-blue-600 text-white"
+                : "bg-white border border-gray-200 text-gray-700 hover:bg-gray-50"
+            }">
+            ${cat}
+          </button>
+        `;
+      }).join("");
+
+      const stage = document.getElementById("profileStage").value;
+      const backing = document.getElementById("profileBacking").value;
+      const region = document.getElementById("profileRegion").value;
+      const query = document.getElementById("searchInput").value.toLowerCase().trim();
+      const sortBy = document.getElementById("sortSelect").value;
+      const freshOnly = document.getElementById("filterFreshOnly").checked;
+      const showIneligible = document.getElementById("showIneligible").checked;
+
+      // Enrich deals with eligibility and age
+      let enriched = STARTUP_DEALS.map(deal => {
+        const ageDays = daysSince(deal.verifiedDate);
+        const isEligible = checkEligibility(deal, stage, backing, region);
+        return { ...deal, ageDays, isEligible };
+      });
+
+      // Apply category & search & freshness filters
+      enriched = enriched.filter(d => {
+        const catMatch = selectedCategory === "All" || d.category === selectedCategory;
+        const searchMatch = !query ||
+          d.company.toLowerCase().includes(query) ||
+          d.headline.toLowerCase().includes(query) ||
+          d.summary.toLowerCase().includes(query) ||
+          d.category.toLowerCase().includes(query);
+        const freshMatch = !freshOnly || d.ageDays <= 90;
+        return catMatch && searchMatch && freshMatch;
+      });
+
+      const eligibleCount = enriched.filter(d => d.isEligible).length;
+      const totalMatching = enriched.length;
+
+      // Hide ineligible unless checked
+      let visibleDeals = showIneligible ? enriched : enriched.filter(d => d.isEligible);
+
+      // Sort
+      if (sortBy === "best") {
+        visibleDeals.sort((a, b) => (b.isEligible - a.isEligible) || (b.maxNumericValue - a.maxNumericValue));
+      } else if (sortBy === "value") {
+        visibleDeals.sort((a, b) => b.maxNumericValue - a.maxNumericValue);
+      } else if (sortBy === "newest") {
+        visibleDeals.sort((a, b) => a.ageDays - b.ageDays);
+      }
+
+      document.getElementById("summaryCounter").textContent =
+        `${totalMatching} offers • ${eligibleCount} likely eligible`;
+
+      // Render Cards
+      document.getElementById("cardsGrid").innerHTML = visibleDeals.map(deal => {
+        const freshLabel = deal.ageDays <= 1 ? "Verified today" :
+                           deal.ageDays > 90 ? `Stale (${deal.ageDays}d ago)` :
+                           `Verified ${deal.ageDays}d ago`;
+
+        const freshBadgeClass = deal.ageDays > 90
+          ? "bg-amber-50 text-amber-700"
+          : "bg-emerald-50 text-emerald-700";
+
+        const sourceBadgeClass = deal.sourceStatus === "Sources conflict"
+          ? "bg-rose-50 text-rose-700"
+          : "bg-emerald-50 text-emerald-700";
+
+        return `
+          <a href="${deal.link}" target="_blank" rel="noopener noreferrer"
+             class="block bg-white border border-gray-200 rounded-xl p-5 hover:border-blue-400 hover:shadow-sm transition flex flex-col justify-between">
+            <div>
+              <div class="flex items-start justify-between gap-2 mb-2">
+                <h2 class="text-base font-bold text-gray-900">${deal.company}</h2>
+                <span class="shrink-0 px-2.5 py-0.5 rounded-full bg-blue-50 text-blue-700 text-xs font-medium">
+                  ${deal.category}
+                </span>
+              </div>
+
+              <div class="text-lg font-bold text-gray-900 leading-snug mb-2">
+                ${deal.headline}
+              </div>
+
+              <p class="text-xs sm:text-sm text-gray-500 leading-relaxed mb-4">
+                ${deal.summary}
+              </p>
+            </div>
+
+            <!-- Trust & Eligibility Badges -->
+            <div class="flex flex-wrap gap-1.5 pt-2">
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium ${
+                deal.isEligible ? "bg-emerald-50 text-emerald-700" : "bg-gray-100 text-gray-600"
+              }">
+                ${deal.isEligible ? "Likely eligible" : "Likely ineligible"}
+              </span>
+
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium ${freshBadgeClass}">
+                ${freshLabel}
+              </span>
+
+              <span class="px-2 py-0.5 rounded text-[11px] font-medium ${sourceBadgeClass}">
+                ${deal.sourceStatus}
+              </span>
+
+              ${deal.cloudEcosystem !== "All" ? `
+                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-gray-100 text-gray-700">
+                  ${deal.cloudEcosystem}
+                </span>
+              ` : ""}
+            </div>
+          </a>
+        `;
+      }).join("");
+    }
+
+    function renderGuides() {
+      document.getElementById("guidesView").innerHTML = STACKING_GUIDES.map(g => `
+        <div class="bg-white border border-gray-200 rounded-xl p-6">
+          <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+            <h3 class="text-lg font-bold text-gray-900">${g.title}</h3>
+            <span class="px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-semibold">
+              ${g.totalValue}
+            </span>
+          </div>
+          <p class="text-xs font-medium text-blue-600 mb-4">${g.badge}</p>
+          <ul class="space-y-2 text-sm text-gray-600">
+            ${g.steps.map(step => `<li>${step}</li>`).join("")}
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    render();
+  </script>
+</body>
+</html>
