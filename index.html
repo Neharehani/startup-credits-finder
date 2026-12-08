@@ -49,7 +49,7 @@
     <!-- OFFERS VIEW -->
     <div id="offersView">
       
-      <!-- Clean "Your profile" Filter Box -->
+      <!-- Filter Box -->
       <div class="bg-white border border-gray-200 rounded-xl p-5 mb-6 shadow-xs">
         <div class="flex items-center justify-between mb-4">
           <span class="text-sm font-semibold text-gray-900">Filter by your profile (optional)</span>
@@ -150,8 +150,764 @@
     </div>
   </footer>
 
-  <script src="deals.js"></script>
   <script>
+    const STARTUP_DEALS = [
+      {
+        id: 1,
+        company: "AWS Activate",
+        category: "Cloud",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "$1K self-funded • up to $200K via provider",
+        summary: "Founders tier offers $1,000 for bootstrapped startups; Portfolio tier grants up to $100K–$200K via an Activate Provider (VC, accelerator) Org ID.",
+        link: "https://aws.amazon.com/activate/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 200000
+      },
+      {
+        id: 2,
+        company: "Google Cloud for Startups",
+        category: "Cloud",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "$2K (Start) • up to $200K (Scale) • up to $350K (AI-First)",
+        summary: "Start tier gives $2K for 1 yr (<24 mos old, pre-funded). Scale tier gives up to $200K over 2 yrs ($100K Yr 1 + 20% up to $100K Yr 2), or up to $350K for AI-first startups ($250K Yr 1 + 20% up to $100K Yr 2) with Pre-Seed to Series A funding (<5 yrs old).",
+        link: "https://cloud.google.com/startup",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 350000
+      },
+      {
+        id: 3,
+        company: "Microsoft for Startups Founders Hub",
+        category: "Cloud",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "$1K instant → $5K verified (Self-serve) • up to $150K–$200K (Investor-backed)",
+        summary: "Updated Oct 22, 2026: Self-serve path gives $1,000 with no application and up to $5,000 after business verification. Investor-backed startups unlock up to $150K (up to $200K for select teams) over time as they show verified progress and Azure usage.",
+        link: "https://www.microsoft.com/en-us/startups",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 200000
+      },
+      {
+        id: 4,
+        company: "Alibaba Cloud AI Catalyst Program",
+        category: "Cloud",
+        applicationStatus: "Temporarily Closed",
+        closedNote: "Applications are closed for now on Alibaba Cloud's AI Catalyst portal. Check back later for the next intake (standard Model Studio free tokens remain open).",
+        headline: "Up to $120K AI credits + up to 2B free Model Studio tokens",
+        summary: "Program for unlisted AI-core startups (<10 yrs old) offering up to $120K in cloud/AI credits, up to 2B free Model Studio tokens, and 1:1 AI expert office hours.",
+        link: "https://www.alibabacloud.com/en/startup/ai?_p_lc=1&rc=1",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India"],
+        maxNumericValue: 120000
+      },
+      {
+        id: 5,
+        company: "DigitalOcean Hatch",
+        category: "Cloud",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to $10,000 in infrastructure credits for 12 months",
+        summary: "Designed for developer-led startups needing simple droplets, managed Kubernetes, and GPU instances. Requires accelerator, incubator, or VC partner referral.",
+        link: "https://www.digitalocean.com/hatch",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed", "Seed"],
+        eligibleBacking: ["Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 10000
+      },
+      {
+        id: 6,
+        company: "Cloudflare for Startups",
+        category: "Security",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "$10K self-funded • up to $350K via partner + free WAF/DDoS",
+        summary: "Includes free Enterprise DDoS, WAF, and bot protection on all tiers, plus $10K (bootstrapped) to $350K (VC/accelerator-backed) in Workers, Pages, and R2 credits.",
+        link: "https://www.cloudflare.com/startups/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 350000
+      },
+      {
+        id: 25,
+        company: "Vanta for Startups",
+        category: "Security",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to $1,000–$3,000 off SOC 2 / ISO 27001 compliance automation",
+        summary: "Accelerates enterprise sales readiness by automating SOC 2, ISO 27001, and PDPA/GDPR compliance evidence collection.",
+        link: "https://www.vanta.com/startups",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 3000
+      },
+      {
+        id: 31,
+        company: "Auth0 for Startups",
+        category: "Security",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "1 year free Auth0 B2B/B2C authentication plan (reported)",
+        summary: "Provides authentication, SSO, and user management seats for early-stage startups (<$5M funding). Terms quoted from secondary trackers; confirm directly on Auth0's startup page.",
+        link: "https://auth0.com/startups",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed", "Seed"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 10000
+      },
+      {
+        id: 7,
+        company: "Claude Startups (Anthropic)",
+        category: "AI Models",
+        applicationStatus: "Temporarily Closed",
+        closedNote: "Cohort full — Anthropic paused new applications on Oct 13, 2026. Subscribe on their page for the next cohort (or use AWS Activate credits on Bedrock in the meantime).",
+        headline: "$1K API + 1 yr Claude Team (Bootstrapped) • up to $100K (VC-backed)",
+        summary: "Expanded Oct 2026 to include bootstrapped startups (<5 yrs old) with $1K Console API credits + 5 Claude Team seats for 1 yr, plus up to $100K via partner VCs.",
+        link: "https://claude.com/programs/startups",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 100000
+      },
+      {
+        id: 8,
+        company: "OpenAI for Startups",
+        category: "AI Models",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Amount unknown (Sources conflict on whether credits exist or ended)",
+        summary: "Sources conflict on whether standalone OpenAI credit grants are still active or have ended; OpenAI's page references VC-backed support without publishing an amount. Bootstrapped teams can access OpenAI models via Microsoft Founders Hub.",
+        link: "https://openai.com/business/why-openai/startups/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Sources conflict",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 0
+      },
+      {
+        id: 9,
+        company: "Alibaba Cloud Model Studio (Qwen API)",
+        category: "AI Models",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "1M free tokens per Qwen model (Self-serve)",
+        summary: "Hosted API access to Qwen-Max, Qwen-Plus, and Qwen-Coder via Singapore & international endpoints. New accounts get 1M free tokens per model family upon activation.",
+        link: "https://www.alibabacloud.com/product/modelstudio",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 5000
+      },
+      {
+        id: 10,
+        company: "DeepSeek API (Developer & Startup Tier)",
+        category: "AI Models",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "5M free starter tokens • ~90% lower per-token cost than US frontier APIs",
+        summary: "No dedicated multi-thousand-dollar grant program, but offers free starter token grants and ultra-low off-peak API pricing with OpenAI-compatible SDKs.",
+        link: "https://platform.deepseek.com/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 1000
+      },
+      {
+        id: 11,
+        company: "Moonshot AI (Kimi) & Zhipu AI (GLM) Open Platforms",
+        category: "AI Models",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Free developer token grants + enterprise startup incubation credits",
+        summary: "Both platforms offer free initial API credit vouchers upon registration and custom startup credit packages for AI-native apps building in APAC/China.",
+        link: "https://platform.moonshot.ai/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed", "Seed"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India"],
+        maxNumericValue: 2000
+      },
+      {
+        id: 12,
+        company: "ElevenLabs Grants",
+        category: "AI Models",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "33M free characters (~$4,000+ value) for 12 months",
+        summary: "Free Scale-tier voice AI, text-to-speech, and conversational audio API credits for early-stage startups with fewer than 25 employees.",
+        link: "https://elevenlabs.io/startup-grants",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 4000
+      },
+      {
+        id: 13,
+        company: "HubSpot for Startups",
+        category: "Sales & Support",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "30% off (Bootstrapped) • up to 90% off (VC/Accelerator)",
+        summary: "Year-1 discount on HubSpot CRM, Sales Hub, and Marketing Hub (drops to 50% Year 2, 25% ongoing). Bootstrapped startups under $2M funding qualify for 30% off.",
+        link: "https://www.hubspot.com/startups",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 18000
+      },
+      {
+        id: 14,
+        company: "Salesforce Startup Program (Launch / Pro Suite)",
+        category: "Sales & Support",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Free Starter Suite for up to 10 users • steep Year-1 CRM discounts",
+        summary: "Includes free CRM licenses for small teams, discounted Sales/Service Cloud seats, Slack Pro credits, and AppExchange GTM mentorship.",
+        link: "https://www.salesforce.com/solutions/small-business-solutions/startups/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 12000
+      },
+      {
+        id: 15,
+        company: "Intercom Early Stage Program",
+        category: "Sales & Support",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "93% off Year 1 ($65/mo) • 50% off Year 2 • 25% off Year 3 + 300 Fin AI outcomes/mo",
+        summary: "Includes 6 full seats, 6 Copilot seats, Pro add-on, and 300 free Fin AI outcomes/month in Year 1. Eligible startups must have raised up to $10M and have fewer than 15 employees.",
+        link: "https://www.intercom.com/early-stage",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 10000
+      },
+      {
+        id: 16,
+        company: "Zendesk for Startups",
+        category: "Sales & Support",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to 2 years free Zendesk Resolution Platform (up to 50 agents)",
+        summary: "Provides up to 24 months free of Zendesk's AI customer service and ticketing suite (duration and seat cap scale by funding stage) for early-stage startups.",
+        link: "https://www.zendesk.com/business/startups/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 30000
+      },
+      {
+        id: 43,
+        company: "Freshworks for Startups (India & Global)",
+        category: "Sales & Support",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to $10,000 in Freshdesk / Freshsales credits (or 90% off Yr 1)",
+        summary: "Credits across Freshdesk customer support, Freshsales CRM, and Freshchat for early-stage startups affiliated with Startup India, partner incubators, or VCs.",
+        link: "https://www.freshworks.com/startups/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "India", "Singapore", "Malaysia", "Southeast Asia"],
+        maxNumericValue: 10000
+      },
+      {
+        id: 17,
+        company: "Databricks Startup Program",
+        category: "Data & Analytics",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to $200K (VC-backed) • $1K self-funded (Neon Postgres)",
+        summary: "Credits across Databricks Data Intelligence Platform and Neon serverless Postgres. Self-funded startups under $1M raised qualify for a smaller Neon allotment.",
+        link: "https://www.databricks.com/company/startups",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 200000
+      },
+      {
+        id: 18,
+        company: "Snowflake for Startups",
+        category: "Data & Analytics",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Amount not published (Third-party sites quote conflicting figures)",
+        summary: "Snowflake's startup page does not publish a fixed dollar credit amount, and third-party directories quote conflicting figures ($1.25K, $10K, or $75K depending on partner).",
+        link: "https://www.snowflake.com/en/solutions/industries/startups/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Sources conflict",
+        eligibleStages: ["Seed", "Series A"],
+        eligibleBacking: ["Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 0
+      },
+      {
+        id: 19,
+        company: "MongoDB for Startups",
+        category: "Databases",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to $15,000 in MongoDB Atlas credits + Voyage AI tokens",
+        summary: "Includes Atlas cloud database credits, Voyage AI embedding tokens, and 1-on-1 architecture guidance. Must be 5 years old or younger and Series B or earlier.",
+        link: "https://www.mongodb.com/solutions/startups",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 15000
+      },
+      {
+        id: 20,
+        company: "Supabase Startup Credits",
+        category: "Databases",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "$300 self-funded • up to $3,000 via partner accelerators",
+        summary: "Credits for managed Postgres, Auth, Edge Functions, and pgvector AI embeddings. Open to early-stage startups launching new production apps.",
+        link: "https://supabase.com/partners/integrations",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed", "Seed"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 3000
+      },
+      {
+        id: 21,
+        company: "Mixpanel for Startups",
+        category: "Data & Analytics",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "1 year free Startup Plan (worth $145,000 in events & session replays)",
+        summary: "Covers 1B events, 1M session replays, 1.2M experiments, and feature flags for 12 months. Startup must be <5 years old with ≤$8M raised and start sending data within 90 days.",
+        link: "https://mixpanel.com/startups/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 145000
+      },
+      {
+        id: 32,
+        company: "Amplitude Startup Scholarship",
+        category: "Data & Analytics",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "1 year free Amplitude Plus/Growth plan (reported)",
+        summary: "Product analytics, behavioral cohorts, and session replay for early-stage startups (<$5M raised, <20 employees). Terms sourced from secondary trackers; confirm on Amplitude's page.",
+        link: "https://amplitude.com/startups",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed", "Seed"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 20000
+      },
+      {
+        id: 22,
+        company: "PostHog for Startups",
+        category: "Dev Tools",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "$50,000 in product analytics, session replay & feature flags",
+        summary: "Generous 12-month credit grant plus free merch. Open to both bootstrapped and funded startups under $5M raised and <2 years old.",
+        link: "https://posthog.com/startups",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 50000
+      },
+      {
+        id: 23,
+        company: "GitHub for Startups",
+        category: "Dev Tools",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "$10,000 in GitHub credits over 12 months (Partner VC/accelerator required)",
+        summary: "Usable across GitHub Enterprise Cloud, GitHub Copilot, Advanced Security, and Actions for 12 months. Requires outside funding (up to Series B) and an approved partner referral.",
+        link: "https://github.com/enterprise/startups",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 10000
+      },
+      {
+        id: 24,
+        company: "Datadog for Startups",
+        category: "Dev Tools",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to $100,000 in cloud monitoring & APM credits for 1 year",
+        summary: "Covers infrastructure monitoring, log management, APM, and LLM observability. Requires referral through a partner VC, accelerator, or incubator.",
+        link: "https://www.datadoghq.com/partner/datadog-for-startups/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Seed", "Series A"],
+        eligibleBacking: ["Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 100000
+      },
+      {
+        id: 26,
+        company: "Notion for Startups",
+        category: "Productivity",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "6 / 3 / 1 months free Business Plan + AI (up to $12,000 value)",
+        summary: "6 months free Business Plan + monthly AI credits (partner-affiliated), 3 months free (non-partner startups), or 1 month free (SMBs / teams <10). Must be a new, non-paying workspace.",
+        link: "https://www.notion.com/startups",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 12000
+      },
+      {
+        id: 42,
+        company: "Zoho for Startups (India)",
+        category: "Productivity",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to ₹1,86,000 (~$2,200) in Zoho Wallet Credits (India)",
+        summary: "Wallet credits redeemable across 55+ Zoho business apps (CRM, Books, Mail, Desk, Projects) for 1 year (₹1L Stage 1 + ₹86K Stage 2 with domain hosting). Open to DPIIT-recognized or partner-incubated Indian startups new to Zoho.",
+        link: "https://www.zoho.com/startups/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["India"],
+        maxNumericValue: 2200
+      },
+      {
+        id: 27,
+        company: "Stripe Atlas & Payments",
+        category: "Finance & Legal",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "$50,000 in fee-free payment processing + $100 off incorporation",
+        summary: "Waives Stripe processing fees on your first $50K in customer volume (worth ~$1,500–$2,500) plus discounts on incorporation, tax, and legal templates.",
+        link: "https://stripe.com/atlas",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 2500
+      },
+      {
+        id: 41,
+        company: "Razorpay Rize & Startup Perks (India)",
+        category: "Finance & Legal",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "₹3L–₹30L fee-free payment GMV + SaaS & cloud perks vault (India)",
+        summary: "Low-fee Indian company incorporation (Pvt Ltd/LLP/OPC), ₹3L–₹30L fee-free payment gateway volume, 3 mos free RazorpayX payroll, plus partner perks across AWS, Notion, and Freshworks.",
+        link: "https://razorpay.com/rize/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["India"],
+        maxNumericValue: 12000
+      },
+      {
+        id: 28,
+        company: "Deel for Startups",
+        category: "Finance & Legal",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "First 5 seats free for life ($500K+ raised) + up to $5K credits via AWS",
+        summary: "Startups with $500K+ raised get their first 5 Deel seats free for life (plus free founder US payroll); AWS Activate / partner channels also unlock up to $5,000 in Deel credits.",
+        link: "https://www.deel.com/startups/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Seed", "Series A"],
+        eligibleBacking: ["Accelerator", "VC-backed"],
+        eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+        maxNumericValue: 5000
+      },
+      {
+        id: 29,
+        company: "Startup SG Founder (EnterpriseSG)",
+        category: "Grants (Regional)",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "S$50,000 co-matching grant (Singapore Pte Ltd)",
+        summary: "Provides S$20K–S$50K co-matching grant (1:1 ratio) and venture building mentorship for first-time founders incorporating in Singapore via Accredited Mentor Partners (AMPs).",
+        link: "https://www.startupsg.gov.sg/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed", "Seed"],
+        eligibleBacking: ["Bootstrapped", "Accelerator"],
+        eligibleRegions: ["Singapore"],
+        maxNumericValue: 37000
+      },
+      {
+        id: 33,
+        company: "Startup SG Tech (EnterpriseSG)",
+        category: "Grants (Regional)",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to S$400K (POC) • up to S$800K (POV) deep-tech grant",
+        summary: "Milestone-based commercialization grant for Singapore companies (<10 yrs old, ≥30% local shareholding) developing proprietary IP: up to S$400K for Proof-of-Concept and S$800K for Proof-of-Value.",
+        link: "https://www.startupsg.gov.sg/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Singapore"],
+        maxNumericValue: 590000
+      },
+      {
+        id: 34,
+        company: "EnterpriseSG EDGE Grant (Singapore)",
+        category: "Grants (Regional)",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to S$100,000/yr (covers up to 50%–70% of digital & overseas expansion costs)",
+        summary: "Replaced EDG, MRA, and PSG on Sep 30, 2026. Covers up to 50% standard SME support (up to 70% for internationalisation/sustainability) capped at S$100K/yr for Singapore entities with ≥30% local shareholding.",
+        link: "https://www.enterprisesg.gov.sg/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Singapore"],
+        maxNumericValue: 74000
+      },
+      {
+        id: 35,
+        company: "Cradle Fund — CIP Spark (Malaysia)",
+        category: "Grants (Regional)",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to RM150,000 conditional pre-seed grant (Malaysia)",
+        summary: "Conditional pre-seed grant over up to 18 months for Malaysian tech startups (<5 years old, <RM3M revenue) to develop ideas into a working Minimum Viable Product (MVP).",
+        link: "https://cradle.com.my/grants/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed"],
+        eligibleBacking: ["Bootstrapped", "Accelerator"],
+        eligibleRegions: ["Malaysia"],
+        maxNumericValue: 35000
+      },
+      {
+        id: 36,
+        company: "Cradle Fund — CIP Sprint (Malaysia)",
+        category: "Grants (Regional)",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to RM600,000 conditional convertible grant (Malaysia)",
+        summary: "Commercialization grant over up to 18 months for Malaysian Sdn Bhd tech companies (<7 years old, <RM5M revenue) with early traction to scale proprietary products.",
+        link: "https://cradle.com.my/grants/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Seed"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Malaysia"],
+        maxNumericValue: 140000
+      },
+      {
+        id: 37,
+        company: "MDEC Malaysia Digital Catalyst Grant (MDCG)",
+        category: "Grants (Regional)",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to RM1,000,000 co-matching grant (Malaysia)",
+        summary: "Covers up to 50% of project costs (30% for majority foreign-owned companies) capped at RM1M to co-develop and deploy a digital solution with an end user.",
+        link: "https://mdec.my/grants",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Malaysia"],
+        maxNumericValue: 230000
+      },
+      {
+        id: 38,
+        company: "Google for Startups Accelerator: Southeast Asia",
+        category: "Grants (Regional)",
+        applicationStatus: "Temporarily Closed",
+        closedNote: "Cohort applications are currently closed — register your interest on Google's page to get notified when the next SEA cohort opens.",
+        headline: "Equity-free 3-month AI & technical accelerator + Google Cloud credits",
+        summary: "Cohort-based program for Seed to Series A startups across Southeast Asia (Singapore, Indonesia, Malaysia, Vietnam, Thailand, Philippines) with Google engineering mentorship and Cloud credits.",
+        link: "https://startup.google.com/programs/accelerator/southeast-asia/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["Southeast Asia", "Singapore", "Malaysia"],
+        maxNumericValue: 100000
+      },
+      {
+        id: 39,
+        company: "Antler SEA (Singapore, Indonesia, Malaysia, Vietnam)",
+        category: "Grants (Regional)",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "US$150K initial check + up to US$250K follow-on + Activate/GCP perks",
+        summary: "6-week inception residency across SG, ID, MY, and VN. Unlocks US$150K initial investment, up to US$250K matching follow-on, plus partner Org IDs for AWS, GCP, and AI credits.",
+        link: "https://www.antler.co/apply",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed"],
+        eligibleBacking: ["Bootstrapped", "Accelerator"],
+        eligibleRegions: ["Southeast Asia", "Singapore", "Malaysia", "India"],
+        maxNumericValue: 400000
+      },
+      {
+        id: 40,
+        company: "Iterative (Southeast Asia Accelerator)",
+        category: "Grants (Regional)",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "US$150K–US$500K investment + partner cloud/SaaS credit stack",
+        summary: "12-week Southeast Asia accelerator (no program fee). Invests via post-money SAFE (~10% equity) and provides partner Org IDs to unlock full-tier AWS, GCP, and SaaS credits.",
+        link: "https://www.iterative.vc/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Secondary source",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator"],
+        eligibleRegions: ["Southeast Asia", "Singapore", "Malaysia"],
+        maxNumericValue: 500000
+      },
+      {
+        id: 44,
+        company: "NIDHI-PRAYAS 2.0 (DST, Govt of India)",
+        category: "Grants (Regional)",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "Up to ₹20L (Prototype) • up to ₹40L (Deep Tech) non-dilutive grant",
+        summary: "Supports Indian innovators/startups (<5 yrs old, ≥51% Indian ownership, ≤₹1 Cr turnover) building physical hardware, IoT, or deep-tech prototypes via PRAYAS Centres (excludes pure software/apps).",
+        link: "https://nidhi-prayas.org/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed"],
+        eligibleBacking: ["Bootstrapped", "Accelerator"],
+        eligibleRegions: ["India"],
+        maxNumericValue: 48000
+      },
+      {
+        id: 45,
+        company: "DPIIT Startup India Benefits (Tax Holiday & CGSS Debt)",
+        category: "Grants (Regional)",
+        applicationStatus: "Open",
+        closedNote: "",
+        headline: "3-yr 100% tax holiday (Sec 140) + up to ₹20 Cr collateral-free loan guarantee",
+        summary: "DPIIT recognition (<10 yrs old; <20 yrs for Deep Tech) unlocks 3 years of 100% profit tax deduction (IMB approval), 80% patent fee rebates, and 75%–85% credit guarantees up to ₹20 Cr.",
+        link: "https://www.startupindia.gov.in/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleRegions: ["India"],
+        maxNumericValue: 240000
+      },
+      {
+        id: 30,
+        company: "Startup India Seed Fund Scheme (SISFS)",
+        category: "Grants (Regional)",
+        applicationStatus: "Temporarily Closed",
+        closedNote: "Startup applications closed on May 31, 2026 with no new cycle announced yet — check NIDHI-PRAYAS 2.0 or DPIIT CGSS instead.",
+        headline: "Up to ₹20L grant + ₹50L debt (via approved incubators)",
+        summary: "Government of India seed funding scheme for DPIIT-recognized startups (<2 years old) for proof-of-concept, prototype development, and market entry.",
+        link: "https://seedfund.startupindia.gov.in/",
+        verifiedDate: "2026-12-08",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed"],
+        eligibleBacking: ["Bootstrapped", "Accelerator"],
+        eligibleRegions: ["India"],
+        maxNumericValue: 0
+      }
+    ];
+
+    const STACKING_GUIDES = [
+      {
+        title: "The $0 Bootstrapped AI & Cloud Stack (No VC Needed)",
+        totalValue: "~$25,000+ in Day-1 Credits",
+        badge: "Bootstrapped Friendly",
+        steps: [
+          "1. Start with Microsoft Founders Hub ($1K instant with no application, scaling to $5K after business verification for Azure + OpenAI API credits).",
+          "2. Claim Google Cloud Start ($2,000 confirmed) or AWS Activate Founders ($1,000) for core production hosting and containers.",
+          "3. Use Alibaba Cloud Model Studio (1M free tokens per Qwen model) or DeepSeek API (5M free tokens) for low-cost AI workloads.",
+          "4. Layer PostHog ($50K analytics credits) + Mixpanel ($145K event value) + Notion (3 months free Business Plan) so analytics and docs cost $0 in Year 1."
+        ]
+      },
+      {
+        title: "Multi-Cloud + LLM Stacking Strategy (Seed / Accelerator)",
+        totalValue: "Up to $400,000+ Combined",
+        badge: "Accelerator / VC-Backed",
+        steps: [
+          "1. Run your primary production workload on your preferred cloud (AWS $100K–$200K, GCP up to $200K–$350K, or Microsoft Founders Hub up to $150K–$200K).",
+          "2. Apply separately to Claude Startups (up to $100K VC tier once cohort reopens) so LLM token burn never eats into your primary cloud compute credits.",
+          "3. Use Intercom Early Stage (93% off Year 1 + 300 free Fin AI outcomes/mo) or Zendesk (up to 2 years free) to set up enterprise support workflows before raising Series A."
+        ]
+      },
+      {
+        title: "APAC Founder Grant + Cloud Double-Dip (Singapore, Malaysia & India)",
+        totalValue: "Regional Grants + Cloud Credits",
+        badge: "Regional Playbook",
+        steps: [
+          "1. Apply for Startup SG Founder / Tech, Cradle CIP Spark / Sprint (Malaysia), or NIDHI-PRAYAS 2.0 (India hardware/deep tech) BEFORE closing a priced equity round, as equity financing can disqualify early-stage grant applications.",
+          "2. In India, pair DPIIT recognition with Zoho for Startups (up to ₹1.86L wallet credits) and Razorpay Rize (fee-free payment GMV + partner perks) on Day 1.",
+          "3. Once accepted into an Accredited Mentor Partner (Singapore), Cradle/MDEC ecosystem (Malaysia), or DPIIT Incubator (India), use that affiliation as your 'Activate Provider' to unlock higher partner tiers on AWS, GCP, and Alibaba Cloud."
+        ]
+      }
+    ];
+
     let selectedCategory = "All";
 
     const categories = [
@@ -218,7 +974,7 @@
     function daysSince(dateStr) {
       const then = new Date(dateStr);
       const now = new Date();
-      return Math.floor((now - then) / (1000 * 60 * 60 * 24));
+      return Math.max(0, Math.floor((now - then) / (1000 * 60 * 60 * 24)));
     }
 
     function checkEligibility(deal, stage, backing, region) {
@@ -240,7 +996,6 @@
     }
 
     function render() {
-      // Render Category Pills
       document.getElementById("categoryPills").innerHTML = categories.map(cat => {
         const active = cat === selectedCategory;
         return `
@@ -265,7 +1020,6 @@
       const showIneligible = document.getElementById("showIneligible").checked;
       const hasActiveProfile = stage !== "All" || backing !== "All" || region !== "All";
 
-      // Enrich deals with eligibility and age
       let enriched = STARTUP_DEALS.map(deal => {
         const ageDays = daysSince(deal.verifiedDate);
         const isEligible = checkEligibility(deal, stage, backing, region);
@@ -273,7 +1027,6 @@
         return { ...deal, ageDays, isEligible, isClosed };
       });
 
-      // Apply category, search, freshness, and closed filters
       enriched = enriched.filter(d => {
         const catMatch = selectedCategory === "All" || d.category === selectedCategory;
         const searchMatch = !query ||
@@ -290,10 +1043,8 @@
       const eligibleCount = enriched.filter(d => d.isEligible).length;
       const totalMatching = enriched.length;
 
-      // Hide ineligible unless checked
       let visibleDeals = showIneligible ? enriched : enriched.filter(d => d.isEligible);
 
-      // Sort (prioritize open offers & region-specific matches under Best match)
       if (sortBy === "best") {
         visibleDeals.sort((a, b) => {
           if (b.isEligible !== a.isEligible) return b.isEligible - a.isEligible;
@@ -315,7 +1066,6 @@
         ? `${totalMatching} offers • ${eligibleCount} likely eligible`
         : `Showing all ${totalMatching} offers`;
 
-      // Render Cards
       document.getElementById("cardsGrid").innerHTML = visibleDeals.map(deal => {
         const freshLabel = deal.ageDays <= 1 ? "Verified today" :
                            deal.ageDays > 90 ? `Stale (${deal.ageDays}d ago)` :
@@ -366,7 +1116,6 @@
               </p>
             </div>
 
-            <!-- Trust & Eligibility Badges -->
             <div class="flex flex-wrap gap-1.5 pt-2">
               ${deal.isClosed ? `
                 <span class="font-status px-2 py-0.5 rounded text-[11px] font-semibold bg-orange-100 text-orange-800">
@@ -414,11 +1163,3 @@
           <ul class="space-y-2 text-sm text-gray-600">
             ${g.steps.map(step => `<li>${step}</li>`).join("")}
           </ul>
-        </div>
-      `).join("");
-    }
-
-    render();
-  </script>
-</body>
-</html>
