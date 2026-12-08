@@ -67,6 +67,8 @@
             <select id="profileRegion" onchange="render()"
               class="w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-800 focus:outline-none focus:ring-2 focus:ring-blue-500">
               <option value="Singapore" selected>Singapore</option>
+              <option value="Malaysia">Malaysia</option>
+              <option value="Southeast Asia">Southeast Asia (Other)</option>
               <option value="India">India</option>
               <option value="US">United States</option>
               <option value="Global">Other / Global</option>
@@ -280,6 +282,8 @@
 
         const sourceBadgeClass = deal.sourceStatus === "Sources conflict"
           ? "bg-rose-50 text-rose-700"
+          : deal.sourceStatus === "Secondary source"
+          ? "bg-amber-50 text-amber-700"
           : "bg-emerald-50 text-emerald-700";
 
         return `
