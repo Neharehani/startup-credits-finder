@@ -1150,7 +1150,7 @@
       }).join("");
     }
 
-    function renderGuides() {
+   function renderGuides() {
       document.getElementById("guidesView").innerHTML = STACKING_GUIDES.map(g => `
         <div class="bg-white border border-gray-200 rounded-xl p-6">
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -1162,7 +1162,12 @@
           <p class="text-xs font-medium text-blue-600 mb-4">${g.badge}</p>
           <ul class="space-y-2 text-sm text-gray-600">
             ${g.steps.map(step => `<li>${step}</li>`).join("")}
-         render();
+          </ul>
+        </div>
+      `).join("");
+    }
+
+    render();
   </script>
 </body>
 </html>
