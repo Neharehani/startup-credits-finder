@@ -14,38 +14,38 @@ const STARTUP_DEALS = [
     cloudEcosystem: "AWS",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 200000
   },
   {
     id: 2,
     company: "Google Cloud for Startups",
     category: "Cloud",
-    headline: "$2K self-funded • up to $200K (AI-first up to $350K)",
-    summary: "Start tier provides $2,000 over 2 years without institutional funding; Scale tier offers up to $200K (or $350K for AI startups) with VC/accelerator backing.",
+    headline: "$2K (Start) • up to $200K (Scale) • up to $350K (AI-First)",
+    summary: "Start tier gives $2K for 1 yr (<24 mos old, pre-funded). Scale tier gives up to $200K over 2 yrs ($100K Yr 1 + 20% up to $100K Yr 2), or up to $350K for AI-first startups ($250K Yr 1 + 20% up to $100K Yr 2) with Pre-Seed to Series A funding (<5 yrs old).",
     link: "https://cloud.google.com/startup",
     verifiedDate: "2026-12-08",
     sourceStatus: "Provider page checked",
     cloudEcosystem: "Google Cloud",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 350000
   },
   {
     id: 3,
     company: "Microsoft for Startups Founders Hub",
     category: "Cloud",
-    headline: "$1K–$5K self-funded • up to $150K Azure + OpenAI",
-    summary: "No VC funding required to start. Unlocks progressive Azure cloud credits, OpenAI API credits, GitHub Enterprise, and LinkedIn tools as you hit milestones.",
+    headline: "$1K instant → $5K verified (Self-serve) • up to $150K–$200K (Investor-backed)",
+    summary: "Updated Oct 22, 2026: Self-serve path gives $1,000 with no application and up to $5,000 after business verification. Investor-backed startups unlock up to $150K (up to $200K for select teams) over time as they show verified progress and Azure usage.",
     link: "https://www.microsoft.com/en-us/startups",
     verifiedDate: "2026-12-08",
     sourceStatus: "Provider page checked",
     cloudEcosystem: "Azure",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
-    maxNumericValue: 150000
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+    maxNumericValue: 200000
   },
   {
     id: 4,
@@ -59,7 +59,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "Alibaba Cloud",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India"],
     maxNumericValue: 120000
   },
   {
@@ -70,16 +70,16 @@ const STARTUP_DEALS = [
     summary: "Designed for developer-led startups needing simple droplets, managed Kubernetes, and GPU instances. Requires accelerator, incubator, or VC partner referral.",
     link: "https://www.digitalocean.com/hatch",
     verifiedDate: "2026-12-08",
-    sourceStatus: "Provider page checked",
+    sourceStatus: "Secondary source",
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed"],
     eligibleBacking: ["Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 10000
   },
 
   // ==========================================
-  // 2. SECURITY & EDGE NETWORKING
+  // 2. SECURITY & IDENTITY
   // ==========================================
   {
     id: 6,
@@ -89,11 +89,11 @@ const STARTUP_DEALS = [
     summary: "Includes free Enterprise DDoS, WAF, and bot protection on all tiers, plus $10K (bootstrapped) to $350K (VC/accelerator-backed) in Workers, Pages, and R2 credits.",
     link: "https://www.cloudflare.com/startups/",
     verifiedDate: "2026-12-08",
-    sourceStatus: "Provider page checked",
+    sourceStatus: "Secondary source",
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 350000
   },
   {
@@ -108,8 +108,23 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 3000
+  },
+  {
+    id: 31,
+    company: "Auth0 for Startups",
+    category: "Security",
+    headline: "1 year free Auth0 B2B/B2C authentication plan (reported)",
+    summary: "Provides authentication, SSO, and user management seats for early-stage startups (<$5M funding). Terms quoted from secondary trackers; confirm directly on Auth0's startup page.",
+    link: "https://auth0.com/startups",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Secondary source",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed", "Seed"],
+    eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+    maxNumericValue: 10000
   },
 
   // ==========================================
@@ -127,23 +142,23 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 100000
   },
   {
     id: 8,
     company: "OpenAI for Startups",
     category: "AI Models",
-    headline: "API credits + rate limit upgrades (Partner VC / Accelerator referral code required)",
-    summary: "No public self-serve application; exact dollar amount is unpublished (typically $1K–$2.5K+ via partner VCs like YC, Sequoia, a16z, Thrive). Bootstrapped founders can access OpenAI models via Microsoft Founders Hub instead.",
+    headline: "Amount unknown (Sources conflict on whether credits exist or ended)",
+    summary: "Sources conflict on whether standalone OpenAI credit grants are still active or have ended; OpenAI's page references VC-backed support without publishing an amount. Bootstrapped teams can access OpenAI models via Microsoft Founders Hub.",
     link: "https://openai.com/business/why-openai/startups/",
     verifiedDate: "2026-12-08",
-    sourceStatus: "Provider page checked",
+    sourceStatus: "Sources conflict",
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
-    maxNumericValue: 2500
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+    maxNumericValue: 0
   },
   {
     id: 9,
@@ -157,7 +172,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 5000
   },
   {
@@ -172,7 +187,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 1000
   },
   {
@@ -187,7 +202,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia"],
     maxNumericValue: 2000
   },
   {
@@ -202,7 +217,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 4000
   },
 
@@ -217,11 +232,11 @@ const STARTUP_DEALS = [
     summary: "Year-1 discount on HubSpot CRM, Sales Hub, and Marketing Hub (drops to 50% Year 2, 25% ongoing). Bootstrapped startups under $2M funding qualify for 30% off.",
     link: "https://www.hubspot.com/startups",
     verifiedDate: "2026-12-08",
-    sourceStatus: "Provider page checked",
+    sourceStatus: "Secondary source",
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 18000
   },
   {
@@ -236,7 +251,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 12000
   },
   {
@@ -251,7 +266,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 10000
   },
   {
@@ -266,7 +281,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 30000
   },
 
@@ -285,23 +300,23 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 200000
   },
   {
     id: 18,
     company: "Snowflake for Startups",
     category: "Data & Analytics",
-    headline: "Amount not published (partner-dependent $10K–$75K reported)",
-    summary: "Snowflake provides Data Cloud credits and co-marketing to early-stage startups building data-intensive apps, but exact credit amounts vary by VC/cloud partner.",
+    headline: "Amount not published (Third-party sites quote conflicting figures)",
+    summary: "Snowflake's startup page does not publish a fixed dollar credit amount, and third-party directories quote conflicting figures ($1.25K, $10K, or $75K depending on partner).",
     link: "https://www.snowflake.com/en/solutions/industries/startups/",
     verifiedDate: "2026-12-08",
     sourceStatus: "Sources conflict",
     cloudEcosystem: "All",
     eligibleStages: ["Seed", "Series A"],
     eligibleBacking: ["Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
-    maxNumericValue: 25000
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+    maxNumericValue: 0
   },
   {
     id: 19,
@@ -311,11 +326,11 @@ const STARTUP_DEALS = [
     summary: "Includes Atlas cloud database credits, Voyage AI embedding tokens, and 1-on-1 architecture guidance. Must be 5 years old or younger and Series B or earlier.",
     link: "https://www.mongodb.com/solutions/startups",
     verifiedDate: "2026-12-08",
-    sourceStatus: "Provider page checked",
+    sourceStatus: "Secondary source",
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 15000
   },
   {
@@ -330,7 +345,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 3000
   },
   {
@@ -345,8 +360,23 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 145000
+  },
+  {
+    id: 32,
+    company: "Amplitude Startup Scholarship",
+    category: "Data & Analytics",
+    headline: "1 year free Amplitude Plus/Growth plan (reported)",
+    summary: "Product analytics, behavioral cohorts, and session replay for early-stage startups (<$5M raised, <20 employees). Terms sourced from secondary trackers; confirm on Amplitude's page.",
+    link: "https://amplitude.com/startups",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Secondary source",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed", "Seed"],
+    eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
+    maxNumericValue: 20000
   },
 
   // ==========================================
@@ -364,7 +394,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 50000
   },
   {
@@ -379,7 +409,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 10000
   },
   {
@@ -394,7 +424,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Seed", "Series A"],
     eligibleBacking: ["Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 100000
   },
 
@@ -409,11 +439,11 @@ const STARTUP_DEALS = [
     summary: "6 months free Business Plan + monthly AI credits (partner-affiliated), 3 months free (non-partner startups), or 1 month free (SMBs / teams <10). Must be a new, non-paying workspace.",
     link: "https://www.notion.com/startups",
     verifiedDate: "2026-12-08",
-    sourceStatus: "Provider page checked",
+    sourceStatus: "Secondary source",
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 12000
   },
   {
@@ -428,7 +458,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 2500
   },
   {
@@ -443,27 +473,147 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Seed", "Series A"],
     eligibleBacking: ["Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "India", "US"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 5000
   },
 
   // ==========================================
-  // 8. REGIONAL GRANTS (SINGAPORE & INDIA)
+  // 8. REGIONAL GRANTS & ACCELERATORS (SINGAPORE, SEA & INDIA)
   // ==========================================
   {
     id: 29,
-    company: "Startup SG Founder / Tech (EnterpriseSG)",
+    company: "Startup SG Founder (EnterpriseSG)",
     category: "Grants (Regional)",
-    headline: "S$50,000 startup grant (Singapore Pte Ltd)",
-    summary: "Provides S$50K co-matching grant and venture building mentorship for first-time founders incorporating in Singapore via Accredited Mentor Partners (AMPs).",
+    headline: "S$50,000 co-matching grant (Singapore Pte Ltd)",
+    summary: "Provides S$20K–S$50K co-matching grant (1:1 ratio) and venture building mentorship for first-time founders incorporating in Singapore via Accredited Mentor Partners (AMPs).",
     link: "https://www.startupsg.gov.sg/",
     verifiedDate: "2026-12-08",
-    sourceStatus: "Provider page checked",
+    sourceStatus: "Secondary source",
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed"],
     eligibleBacking: ["Bootstrapped", "Accelerator"],
     eligibleRegions: ["Singapore"],
     maxNumericValue: 37000
+  },
+  {
+    id: 33,
+    company: "Startup SG Tech (EnterpriseSG)",
+    category: "Grants (Regional)",
+    headline: "Up to S$400K (POC) • up to S$800K (POV) deep-tech grant",
+    summary: "Milestone-based commercialization grant for Singapore companies (<10 yrs old, ≥30% local shareholding) developing proprietary IP: up to S$400K for Proof-of-Concept and S$800K for Proof-of-Value.",
+    link: "https://www.startupsg.gov.sg/",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Secondary source",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+    eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+    eligibleRegions: ["Singapore"],
+    maxNumericValue: 590000
+  },
+  {
+    id: 34,
+    company: "EnterpriseSG EDGE Grant (Singapore)",
+    category: "Grants (Regional)",
+    headline: "Up to S$100,000/yr (covers up to 50%–70% of digital & overseas expansion costs)",
+    summary: "Replaced EDG, MRA, and PSG on Sep 30, 2026. Covers up to 50% standard SME support (up to 70% for internationalisation/sustainability) capped at S$100K/yr for Singapore entities with ≥30% local shareholding.",
+    link: "https://www.enterprisesg.gov.sg/",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Secondary source",
+    cloudEcosystem: "All",
+    eligibleStages: ["Seed", "Series A"],
+    eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+    eligibleRegions: ["Singapore"],
+    maxNumericValue: 74000
+  },
+  {
+    id: 35,
+    company: "Cradle Fund — CIP Spark (Malaysia)",
+    category: "Grants (Regional)",
+    headline: "Up to RM150,000 conditional pre-seed grant (Malaysia)",
+    summary: "Conditional pre-seed grant over up to 18 months for Malaysian tech startups (<5 years old, <RM3M revenue) to develop ideas into a working Minimum Viable Product (MVP).",
+    link: "https://cradle.com.my/grants/",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Provider page checked",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed"],
+    eligibleBacking: ["Bootstrapped", "Accelerator"],
+    eligibleRegions: ["Malaysia", "Southeast Asia"],
+    maxNumericValue: 35000
+  },
+  {
+    id: 36,
+    company: "Cradle Fund — CIP Sprint (Malaysia)",
+    category: "Grants (Regional)",
+    headline: "Up to RM600,000 conditional convertible grant (Malaysia)",
+    summary: "Commercialization grant over up to 18 months for Malaysian Sdn Bhd tech companies (<7 years old, <RM5M revenue) with early traction to scale proprietary products.",
+    link: "https://cradle.com.my/grants/",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Provider page checked",
+    cloudEcosystem: "All",
+    eligibleStages: ["Seed"],
+    eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+    eligibleRegions: ["Malaysia", "Southeast Asia"],
+    maxNumericValue: 140000
+  },
+  {
+    id: 37,
+    company: "MDEC Malaysia Digital Catalyst Grant (MDCG)",
+    category: "Grants (Regional)",
+    headline: "Up to RM1,000,000 co-matching grant (Malaysia)",
+    summary: "Covers up to 50% of project costs (30% for majority foreign-owned companies) capped at RM1M to co-develop and deploy a digital solution with an end user.",
+    link: "https://mdec.my/grants",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Secondary source",
+    cloudEcosystem: "All",
+    eligibleStages: ["Seed", "Series A"],
+    eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+    eligibleRegions: ["Malaysia", "Southeast Asia"],
+    maxNumericValue: 230000
+  },
+  {
+    id: 38,
+    company: "Google for Startups Accelerator: Southeast Asia",
+    category: "Grants (Regional)",
+    headline: "Equity-free 3-month AI & technical accelerator + Google Cloud credits",
+    summary: "Cohort-based program for Seed to Series A startups across Southeast Asia (Singapore, Indonesia, Malaysia, Vietnam, Thailand, Philippines) with Google engineering mentorship and Cloud credits.",
+    link: "https://startup.google.com/programs/accelerator/southeast-asia/",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Secondary source",
+    cloudEcosystem: "Google Cloud",
+    eligibleStages: ["Seed", "Series A"],
+    eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+    eligibleRegions: ["Singapore", "Malaysia", "Southeast Asia"],
+    maxNumericValue: 100000
+  },
+  {
+    id: 39,
+    company: "Antler SEA (Singapore, Indonesia, Malaysia, Vietnam)",
+    category: "Grants (Regional)",
+    headline: "US$150K initial check + up to US$250K follow-on + Activate/GCP perks",
+    summary: "6-week inception residency across SG, ID, MY, and VN. Unlocks US$150K initial investment, up to US$250K matching follow-on, plus partner Org IDs for AWS, GCP, and AI credits.",
+    link: "https://www.antler.co/apply",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Secondary source",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed"],
+    eligibleBacking: ["Bootstrapped", "Accelerator"],
+    eligibleRegions: ["Singapore", "Malaysia", "Southeast Asia", "India"],
+    maxNumericValue: 400000
+  },
+  {
+    id: 40,
+    company: "Iterative (Southeast Asia Accelerator)",
+    category: "Grants (Regional)",
+    headline: "US$150K–US$500K investment + partner cloud/SaaS credit stack",
+    summary: "12-week Southeast Asia accelerator (no program fee). Invests via post-money SAFE (~10% equity) and provides partner Org IDs to unlock full-tier AWS, GCP, and SaaS credits.",
+    link: "https://www.iterative.vc/",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Secondary source",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+    eligibleBacking: ["Bootstrapped", "Accelerator"],
+    eligibleRegions: ["Singapore", "Malaysia", "Southeast Asia"],
+    maxNumericValue: 500000
   },
   {
     id: 30,
@@ -488,10 +638,10 @@ const STACKING_GUIDES = [
     totalValue: "~$25,000+ in Day-1 Credits",
     badge: "Bootstrapped Friendly",
     steps: [
-      "1. Apply to Microsoft Founders Hub first ($1K–$5K immediate Azure + OpenAI API credits using just LinkedIn verification—no VC required).",
-      "2. Claim Cloudflare for Startups ($10K bootstrapped tier + free Enterprise DDoS/WAF) and Google Cloud Start ($2,000) or AWS Activate Founders ($1,000).",
+      "1. Start with Microsoft Founders Hub ($1K instant with no application, scaling to $5K after business verification for Azure + OpenAI API credits).",
+      "2. Claim Google Cloud Start ($2,000 confirmed) or AWS Activate Founders ($1,000) for core production hosting and containers.",
       "3. Use Alibaba Cloud Model Studio (1M free tokens per Qwen model) or DeepSeek API (5M free tokens) for low-cost background AI tasks.",
-      "4. Layer PostHog ($50K analytics credits) + MongoDB ($500–$15K) + Notion (3 months free Business Plan) so observability, DB, and docs cost $0 in Year 1."
+      "4. Layer PostHog ($50K analytics credits) + Mixpanel ($145K event value) + Notion (3 months free Business Plan) so analytics and docs cost $0 in Year 1."
     ]
   },
   {
@@ -499,18 +649,18 @@ const STACKING_GUIDES = [
     totalValue: "Up to $400,000+ Combined",
     badge: "Accelerator / VC-Backed",
     steps: [
-      "1. Run your primary production workload on your preferred cloud (AWS $100K–$200K or GCP up to $350K for AI startups) using your VC/Accelerator Org ID.",
-      "2. Apply separately to Claude Startups (up to $100K VC tier once cohort reopens) and Microsoft Founders Hub ($150K Azure/OpenAI) so LLM token burn never eats into your primary cloud compute credits.",
-      "3. Use Intercom Early Stage (93% off Year 1 + 300 free Fin AI outcomes/mo) or HubSpot for Startups (75–90% off Year 1) to set up enterprise GTM and support workflows before raising Series A."
+      "1. Run your primary production workload on your preferred cloud (AWS $100K–$200K, GCP up to $200K–$350K, or Microsoft Founders Hub up to $150K–$200K).",
+      "2. Apply separately to Claude Startups (up to $100K VC tier once cohort reopens) so LLM token burn never eats into your primary cloud compute credits.",
+      "3. Use Intercom Early Stage (93% off Year 1 + 300 free Fin AI outcomes/mo) or Zendesk (up to 2 years free) to set up enterprise support workflows before raising Series A."
     ]
   },
   {
-    title: "APAC Founder Grant + Cloud Double-Dip (Singapore & India)",
-    totalValue: "S$50K / ₹70L + Cloud Credits",
+    title: "APAC Founder Grant + Cloud Double-Dip (Singapore, Malaysia & India)",
+    totalValue: "Regional Grants + Cloud Credits",
     badge: "Regional Playbook",
     steps: [
-      "1. Apply for Startup SG Founder (S$50K) or Startup India Seed Fund (up to ₹20L grant) BEFORE closing a priced equity round, as equity financing can disqualify early-stage grant applications.",
-      "2. Once accepted into an Accredited Mentor Partner (Singapore) or Incubator (India), use that affiliation as your 'Activate Provider' to unlock the higher $25K–$100K tiers on AWS, GCP, and Alibaba Cloud."
+      "1. Apply for Startup SG Founder / Tech, Cradle CIP Spark / Sprint (Malaysia), or Startup India Seed Fund BEFORE closing a priced equity round, as equity financing can disqualify early-stage grant applications.",
+      "2. Once accepted into an Accredited Mentor Partner (Singapore), Cradle/MDEC ecosystem, or Incubator (India), use that affiliation as your 'Activate Provider' to unlock higher partner tiers on AWS, GCP, and Alibaba Cloud."
     ]
   }
 ];
