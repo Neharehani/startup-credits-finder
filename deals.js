@@ -52,7 +52,7 @@ const STARTUP_DEALS = [
     company: "Alibaba Cloud Startup Catalyst",
     category: "Cloud",
     headline: "$3K–$10K baseline • up to $120K via VC/ecosystem partner",
-    summary: "Strong APAC footprint (Singapore, SEA, China). Includes cloud infrastructure credits, technical architecture support, and Model Studio AI token allotments.",
+    summary: "Strong APAC footprint (Singapore, SEA, India, China). Includes cloud infrastructure credits, technical architecture support, and Model Studio AI token allotments.",
     link: "https://www.alibabacloud.com/startup",
     verifiedDate: "2026-12-08",
     sourceStatus: "Provider page checked",
@@ -202,7 +202,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia"],
+    eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India"],
     maxNumericValue: 2000
   },
   {
@@ -283,6 +283,21 @@ const STARTUP_DEALS = [
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
     eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 30000
+  },
+  {
+    id: 43,
+    company: "Freshworks for Startups (India & Global)",
+    category: "Sales & Support",
+    headline: "Up to $10,000 in Freshdesk / Freshsales credits (or 90% off Yr 1)",
+    summary: "Credits across Freshdesk customer support, Freshsales CRM, and Freshchat for early-stage startups affiliated with Startup India, partner incubators, or VCs.",
+    link: "https://www.freshworks.com/startups/",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Secondary source",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+    eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+    eligibleRegions: ["Global", "India", "Singapore", "Malaysia", "Southeast Asia"],
+    maxNumericValue: 10000
   },
 
   // ==========================================
@@ -447,6 +462,21 @@ const STARTUP_DEALS = [
     maxNumericValue: 12000
   },
   {
+    id: 42,
+    company: "Zoho for Startups (India)",
+    category: "Productivity",
+    headline: "Up to ₹1,86,000 (~$2,200) in Zoho Wallet Credits (India)",
+    summary: "Wallet credits redeemable across 55+ Zoho business apps (CRM, Books, Mail, Desk, Projects) for 1 year (₹1L Stage 1 + ₹86K Stage 2 with domain hosting). Open to DPIIT-recognized or partner-incubated Indian startups new to Zoho.",
+    link: "https://www.zoho.com/startups/",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Provider page checked",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+    eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+    eligibleRegions: ["India"],
+    maxNumericValue: 2200
+  },
+  {
     id: 27,
     company: "Stripe Atlas & Payments",
     category: "Finance & Legal",
@@ -460,6 +490,21 @@ const STARTUP_DEALS = [
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
     eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 2500
+  },
+  {
+    id: 41,
+    company: "Razorpay Rize & Startup Perks (India)",
+    category: "Finance & Legal",
+    headline: "₹3L–₹30L fee-free payment GMV + SaaS & cloud perks vault (India)",
+    summary: "Low-fee Indian company incorporation (Pvt Ltd/LLP/OPC), ₹3L–₹30L fee-free payment gateway volume, 3 mos free RazorpayX payroll, plus partner perks across AWS, Notion, and Freshworks.",
+    link: "https://razorpay.com/rize/",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Provider page checked",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+    eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+    eligibleRegions: ["India"],
+    maxNumericValue: 12000
   },
   {
     id: 28,
@@ -537,7 +582,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed"],
     eligibleBacking: ["Bootstrapped", "Accelerator"],
-    eligibleRegions: ["Malaysia", "Southeast Asia"],
+    eligibleRegions: ["Malaysia"],
     maxNumericValue: 35000
   },
   {
@@ -552,7 +597,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Seed"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Malaysia", "Southeast Asia"],
+    eligibleRegions: ["Malaysia"],
     maxNumericValue: 140000
   },
   {
@@ -567,7 +612,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Malaysia", "Southeast Asia"],
+    eligibleRegions: ["Malaysia"],
     maxNumericValue: 230000
   },
   {
@@ -582,7 +627,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "Google Cloud",
     eligibleStages: ["Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
-    eligibleRegions: ["Singapore", "Malaysia", "Southeast Asia"],
+    eligibleRegions: ["Southeast Asia", "Singapore", "Malaysia"],
     maxNumericValue: 100000
   },
   {
@@ -597,7 +642,7 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed"],
     eligibleBacking: ["Bootstrapped", "Accelerator"],
-    eligibleRegions: ["Singapore", "Malaysia", "Southeast Asia", "India"],
+    eligibleRegions: ["Southeast Asia", "Singapore", "Malaysia", "India"],
     maxNumericValue: 400000
   },
   {
@@ -612,15 +657,45 @@ const STARTUP_DEALS = [
     cloudEcosystem: "All",
     eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
     eligibleBacking: ["Bootstrapped", "Accelerator"],
-    eligibleRegions: ["Singapore", "Malaysia", "Southeast Asia"],
+    eligibleRegions: ["Southeast Asia", "Singapore", "Malaysia"],
     maxNumericValue: 500000
   },
   {
-    id: 30,
-    company: "Startup India Seed Fund Scheme (SISFS)",
+    id: 44,
+    company: "NIDHI-PRAYAS 2.0 (DST, Govt of India)",
     category: "Grants (Regional)",
-    headline: "Up to ₹20L grant + ₹50L convertible/debt (DPIIT India)",
-    summary: "Financial assistance for proof-of-concept, prototype development, and market entry for DPIIT-recognized Indian startups <2 years old via approved incubators.",
+    headline: "Up to ₹20L (Prototype) • up to ₹40L (Deep Tech) non-dilutive grant",
+    summary: "Supports Indian innovators/startups (<5 yrs old, ≥51% Indian ownership, ≤₹1 Cr turnover) building physical hardware, IoT, or deep-tech prototypes via PRAYAS Centres (excludes pure software/apps).",
+    link: "https://nidhi-prayas.org/",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Provider page checked",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed", "Seed"],
+    eligibleBacking: ["Bootstrapped", "Accelerator"],
+    eligibleRegions: ["India"],
+    maxNumericValue: 48000
+  },
+  {
+    id: 45,
+    company: "DPIIT Startup India Benefits (Tax Holiday & CGSS Debt)",
+    category: "Grants (Regional)",
+    headline: "3-yr 100% tax holiday (Sec 140) + up to ₹20 Cr collateral-free loan guarantee",
+    summary: "DPIIT recognition (<10 yrs old; <20 yrs for Deep Tech) unlocks 3 years of 100% profit tax deduction (IMB approval), 80% patent fee rebates, and 75%–85% credit guarantees up to ₹20 Cr.",
+    link: "https://www.startupindia.gov.in/",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Provider page checked",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+    eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+    eligibleRegions: ["India"],
+    maxNumericValue: 240000
+  },
+  {
+    id: 30,
+    company: "Startup India Seed Fund Scheme (SISFS) [Closed May 2026]",
+    category: "Grants (Regional)",
+    headline: "Up to ₹20L grant + ₹50L debt (Applications closed 31 May 2026)",
+    summary: "Previously offered up to ₹20L prototype grant and ₹50L debt via incubators. Startup applications closed on 31 May 2026 with no new cycle announced—see NIDHI-PRAYAS 2.0 or CGSS instead.",
     link: "https://seedfund.startupindia.gov.in/",
     verifiedDate: "2026-12-08",
     sourceStatus: "Provider page checked",
@@ -628,7 +703,7 @@ const STARTUP_DEALS = [
     eligibleStages: ["Idea / Pre-seed", "Seed"],
     eligibleBacking: ["Bootstrapped", "Accelerator"],
     eligibleRegions: ["India"],
-    maxNumericValue: 60000
+    maxNumericValue: 0
   }
 ];
 
@@ -659,8 +734,9 @@ const STACKING_GUIDES = [
     totalValue: "Regional Grants + Cloud Credits",
     badge: "Regional Playbook",
     steps: [
-      "1. Apply for Startup SG Founder / Tech, Cradle CIP Spark / Sprint (Malaysia), or Startup India Seed Fund BEFORE closing a priced equity round, as equity financing can disqualify early-stage grant applications.",
-      "2. Once accepted into an Accredited Mentor Partner (Singapore), Cradle/MDEC ecosystem, or Incubator (India), use that affiliation as your 'Activate Provider' to unlock higher partner tiers on AWS, GCP, and Alibaba Cloud."
+      "1. Apply for Startup SG Founder / Tech, Cradle CIP Spark / Sprint (Malaysia), or NIDHI-PRAYAS 2.0 (India hardware/deep tech) BEFORE closing a priced equity round, as equity financing can disqualify early-stage grant applications.",
+      "2. In India, pair DPIIT recognition with Zoho for Startups (up to ₹1.86L wallet credits) and Razorpay Rize (fee-free payment GMV + partner perks) on Day 1.",
+      "3. Once accepted into an Accredited Mentor Partner (Singapore), Cradle/MDEC ecosystem (Malaysia), or DPIIT Incubator (India), use that affiliation as your 'Activate Provider' to unlock higher partner tiers on AWS, GCP, and Alibaba Cloud."
     ]
   }
 ];
