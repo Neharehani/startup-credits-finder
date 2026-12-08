@@ -1,7 +1,4 @@
 const STARTUP_DEALS = [
-  // ==========================================
-  // 1. CLOUD INFRASTRUCTURE
-  // ==========================================
   {
     id: 1,
     company: "AWS Activate",
@@ -87,10 +84,6 @@ const STARTUP_DEALS = [
     eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 10000
   },
-
-  // ==========================================
-  // 2. SECURITY & IDENTITY
-  // ==========================================
   {
     id: 6,
     company: "Cloudflare for Startups",
@@ -142,10 +135,6 @@ const STARTUP_DEALS = [
     eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 10000
   },
-
-  // ==========================================
-  // 3. AI MODELS & FOUNDATION APIS
-  // ==========================================
   {
     id: 7,
     company: "Claude Startups (Anthropic)",
@@ -248,10 +237,6 @@ const STARTUP_DEALS = [
     eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 4000
   },
-
-  // ==========================================
-  // 4. SALES & SUPPORT (CRM & GTM)
-  // ==========================================
   {
     id: 13,
     company: "HubSpot for Startups",
@@ -337,10 +322,6 @@ const STARTUP_DEALS = [
     eligibleRegions: ["Global", "India", "Singapore", "Malaysia", "Southeast Asia"],
     maxNumericValue: 10000
   },
-
-  // ==========================================
-  // 5. DATABASES & DATA ANALYTICS
-  // ==========================================
   {
     id: 17,
     company: "Databricks Startup Program",
@@ -443,10 +424,6 @@ const STARTUP_DEALS = [
     eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 20000
   },
-
-  // ==========================================
-  // 6. DEV TOOLS
-  // ==========================================
   {
     id: 22,
     company: "PostHog for Startups",
@@ -498,10 +475,6 @@ const STARTUP_DEALS = [
     eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 100000
   },
-
-  // ==========================================
-  // 7. PRODUCTIVITY, FINANCE & LEGAL
-  // ==========================================
   {
     id: 26,
     company: "Notion for Startups",
@@ -587,10 +560,6 @@ const STARTUP_DEALS = [
     eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
     maxNumericValue: 5000
   },
-
-  // ==========================================
-  // 8. REGIONAL GRANTS & ACCELERATORS (SINGAPORE, SEA & INDIA)
-  // ==========================================
   {
     id: 29,
     company: "Startup SG Founder (EnterpriseSG)",
@@ -754,3 +723,79 @@ const STARTUP_DEALS = [
     summary: "Supports Indian innovators/startups (<5 yrs old, ≥51% Indian ownership, ≤₹1 Cr turnover) building physical hardware, IoT, or deep-tech prototypes via PRAYAS Centres (excludes pure software/apps).",
     link: "https://nidhi-prayas.org/",
     verifiedDate: "2026-12-08",
+    sourceStatus: "Provider page checked",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed", "Seed"],
+    eligibleBacking: ["Bootstrapped", "Accelerator"],
+    eligibleRegions: ["India"],
+    maxNumericValue: 48000
+  },
+  {
+    id: 45,
+    company: "DPIIT Startup India Benefits (Tax Holiday & CGSS Debt)",
+    category: "Grants (Regional)",
+    applicationStatus: "Open",
+    closedNote: "",
+    headline: "3-yr 100% tax holiday (Sec 140) + up to ₹20 Cr collateral-free loan guarantee",
+    summary: "DPIIT recognition (<10 yrs old; <20 yrs for Deep Tech) unlocks 3 years of 100% profit tax deduction (IMB approval), 80% patent fee rebates, and 75%–85% credit guarantees up to ₹20 Cr.",
+    link: "https://www.startupindia.gov.in/",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Provider page checked",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+    eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+    eligibleRegions: ["India"],
+    maxNumericValue: 240000
+  },
+  {
+    id: 30,
+    company: "Startup India Seed Fund Scheme (SISFS)",
+    category: "Grants (Regional)",
+    applicationStatus: "Temporarily Closed",
+    closedNote: "Startup applications closed on May 31, 2026 with no new cycle announced yet — check NIDHI-PRAYAS 2.0 or DPIIT CGSS instead.",
+    headline: "Up to ₹20L grant + ₹50L debt (via approved incubators)",
+    summary: "Government of India seed funding scheme for DPIIT-recognized startups (<2 years old) for proof-of-concept, prototype development, and market entry.",
+    link: "https://seedfund.startupindia.gov.in/",
+    verifiedDate: "2026-12-08",
+    sourceStatus: "Provider page checked",
+    cloudEcosystem: "All",
+    eligibleStages: ["Idea / Pre-seed", "Seed"],
+    eligibleBacking: ["Bootstrapped", "Accelerator"],
+    eligibleRegions: ["India"],
+    maxNumericValue: 0
+  }
+];
+
+const STACKING_GUIDES = [
+  {
+    title: "The $0 Bootstrapped AI & Cloud Stack (No VC Needed)",
+    totalValue: "~$25,000+ in Day-1 Credits",
+    badge: "Bootstrapped Friendly",
+    steps: [
+      "1. Start with Microsoft Founders Hub ($1K instant with no application, scaling to $5K after business verification for Azure + OpenAI API credits).",
+      "2. Claim Google Cloud Start ($2,000 confirmed) or AWS Activate Founders ($1,000) for core production hosting and containers.",
+      "3. Use Alibaba Cloud Model Studio (1M free tokens per Qwen model) or DeepSeek API (5M free tokens) for low-cost AI workloads.",
+      "4. Layer PostHog ($50K analytics credits) + Mixpanel ($145K event value) + Notion (3 months free Business Plan) so analytics and docs cost $0 in Year 1."
+    ]
+  },
+  {
+    title: "Multi-Cloud + LLM Stacking Strategy (Seed / Accelerator)",
+    totalValue: "Up to $400,000+ Combined",
+    badge: "Accelerator / VC-Backed",
+    steps: [
+      "1. Run your primary production workload on your preferred cloud (AWS $100K–$200K, GCP up to $200K–$350K, or Microsoft Founders Hub up to $150K–$200K).",
+      "2. Apply separately to Claude Startups (up to $100K VC tier once cohort reopens) so LLM token burn never eats into your primary cloud compute credits.",
+      "3. Use Intercom Early Stage (93% off Year 1 + 300 free Fin AI outcomes/mo) or Zendesk (up to 2 years free) to set up enterprise support workflows before raising Series A."
+    ]
+  },
+  {
+    title: "APAC Founder Grant + Cloud Double-Dip (Singapore, Malaysia & India)",
+    totalValue: "Regional Grants + Cloud Credits",
+    badge: "Regional Playbook",
+    steps: [
+      "1. Apply for Startup SG Founder / Tech, Cradle CIP Spark / Sprint (Malaysia), or NIDHI-PRAYAS 2.0 (India hardware/deep tech) BEFORE closing a priced equity round, as equity financing can disqualify early-stage grant applications.",
+      "2. In India, pair DPIIT recognition with Zoho for Startups (up to ₹1.86L wallet credits) and Razorpay Rize (fee-free payment GMV + partner perks) on Day 1.",
+      "3. Once accepted into an Accredited Mentor Partner (Singapore), Cradle/MDEC ecosystem (Malaysia), or DPIIT Incubator (India), use that affiliation as your 'Activate Provider' to unlock higher partner tiers on AWS, GCP, and Alibaba Cloud."
+    ]
+  }
+];
