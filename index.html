@@ -86,7 +86,7 @@
         <div class="sm:col-span-3">
           <label class="block text-xs text-gray-500 mb-1">Search</label>
           <input type="text" id="searchInput" oninput="render()"
-            placeholder="Search providers, e.g. AWS, Claude, Singapore, CRM..."
+            placeholder="Search providers, e.g. AWS, Claude, Singapore, India, CRM..."
             class="w-full rounded-lg border border-gray-300 bg-white px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
         </div>
         <div>
@@ -142,7 +142,6 @@
       const optVC = document.getElementById("optVC");
 
       if (stage === "Idea / Pre-seed") {
-        // Pre-seed companies aren't VC-backed or accelerator-graduated yet
         optAcc.disabled = true;
         optVC.disabled = true;
         if (backingSelect.value === "Accelerator" || backingSelect.value === "VC-backed") {
@@ -265,9 +264,17 @@
       // Hide ineligible unless checked
       let visibleDeals = showIneligible ? enriched : enriched.filter(d => d.isEligible);
 
-      // Sort
+      // Sort (prioritize region-specific matches when a region is selected)
       if (sortBy === "best") {
-        visibleDeals.sort((a, b) => (b.isEligible - a.isEligible) || (b.maxNumericValue - a.maxNumericValue));
+        visibleDeals.sort((a, b) => {
+          if (b.isEligible !== a.isEligible) return b.isEligible - a.isEligible;
+          if (region !== "All") {
+            const aRegional = !a.eligibleRegions.includes("Global") ? 1 : 0;
+            const bRegional = !b.eligibleRegions.includes("Global") ? 1 : 0;
+            if (bRegional !== aRegional) return bRegional - aRegional;
+          }
+          return b.maxNumericValue - a.maxNumericValue;
+        });
       } else if (sortBy === "value") {
         visibleDeals.sort((a, b) => b.maxNumericValue - a.maxNumericValue);
       } else if (sortBy === "newest") {
@@ -331,6 +338,12 @@
               <span class="px-2 py-0.5 rounded text-[11px] font-medium ${sourceBadgeClass}">
                 ${deal.sourceStatus}
               </span>
+
+              ${!deal.eligibleRegions.includes("Global") ? `
+                <span class="px-2 py-0.5 rounded text-[11px] font-medium bg-indigo-50 text-indigo-700">
+                  ${deal.eligibleRegions[0]}
+                </span>
+              ` : ""}
             </div>
           </a>
         `;
