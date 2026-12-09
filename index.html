@@ -158,7 +158,7 @@
     <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
       <p class="font-medium text-gray-700">Created &amp; maintained by Neha Rehani</p>
       <div class="flex flex-wrap items-center gap-4">
-        <a href="YOUR_GOOGLE_FORM_OR_GITHUB_ISSUES_URL" target="_blank" rel="noopener noreferrer"
+        <a href="https://forms.gle/Ph2ksqTBCw2kjXCx6" target="_blank" rel="noopener noreferrer"
            class="text-blue-600 hover:underline font-medium">
           Submit a program / flag an update ↗
         </a>
@@ -1223,9 +1223,10 @@
         : `Showing all ${totalMatching} offers`;
 
       document.getElementById("cardsGrid").innerHTML = visibleDeals.map(deal => {
-        const freshLabel = deal.ageDays <= 1 ? "Verified today" :
-                           deal.ageDays > 90 ? `Stale (${deal.ageDays}d ago)` :
-                           `Verified ${deal.ageDays}d ago`;
+       const freshLabel = deal.ageDays === 0 ? "Verified today" :
+                        deal.ageDays === 1 ? "Verified yesterday" :
+                        deal.ageDays > 90 ? `Stale (${deal.ageDays}d ago)` :
+                        `Verified ${deal.ageDays}d ago`;
 
         const freshBadgeClass = deal.ageDays > 90
           ? "bg-amber-50 text-amber-700"
