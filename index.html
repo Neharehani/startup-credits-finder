@@ -143,6 +143,16 @@
       </div>
       <div id="summaryCounter" class="text-xs text-gray-500 mb-5"></div>
 
+      <!-- Informational / Non-Binding Notice -->
+  <div class="max-w-5xl mx-auto px-4 sm:px-6 mt-4">
+    <div class="bg-amber-50/70 border border-amber-200/80 rounded-lg px-3.5 py-2.5 text-xs text-amber-900 flex items-start gap-2">
+      <span class="font-semibold shrink-0">Note:</span>
+      <p>
+        All credit amounts, eligibility rules, and program statuses listed here are indicative summaries based on publicly available provider pages and may change without notice. Nothing on this site constitutes an offer, guarantee, or endorsement—please verify current terms directly on each provider's official page before applying.
+      </p>
+    </div>
+  </div>
+      
       <!-- Cards Grid -->
       <div id="cardsGrid" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
 
@@ -153,35 +163,37 @@
 
   </main>
 
-<!-- Footer Attribution -->
+<!-- Footer Attribution & Disclaimer -->
   <footer class="border-t border-gray-200 bg-white mt-12">
-    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-gray-500">
-      <p class="font-medium text-gray-700">Created &amp; maintained by Neha Rehani</p>
-      <div class="flex flex-wrap items-center gap-4">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 py-5 flex flex-col gap-3 text-xs text-gray-500">
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-2">
+        <p class="font-medium text-gray-700">Created &amp; maintained by Neha Rehani</p>
         <a href="https://forms.gle/Ph2ksqTBCw2kjXCx6" target="_blank" rel="noopener noreferrer"
            class="text-blue-600 hover:underline font-medium">
           Submit a program / flag an update ↗
         </a>
-        <span>Always verify terms directly on each provider's page.</span>
       </div>
+      <p class="text-[11px] text-gray-400 leading-relaxed">
+        Disclaimer: Launchpad is an independent, informational compilation maintained on a best-efforts basis. Listed credit figures represent maximum advertised tiers and are not guaranteed. Program availability, regional eligibility, and terms are controlled solely by each provider—always review the official program terms directly before applying or making financial decisions.
+      </p>
     </div>
   </footer>
-
+  
   <script>
     const STARTUP_DEALS = [
-      {
+     {
         id: 1,
         company: "AWS Activate",
         category: "Cloud",
         applicationStatus: "Open",
         closedNote: "",
         applicationPath: "Self-Serve",
-        headline: "$1K–$5K self-funded • up to $200K via provider",
-        summary: "Founders tier ($1K–$5K) is self-serve with a paid AWS account and live website; Portfolio tier ($100K–$200K) requires an Activate Provider Org ID from a VC or accelerator.",
-        applyLink: "https://startups.aws.com/credits-lp",
+        headline: "Up to $5,000 self-funded • up to $200K via provider",
+        summary: "Founders tier starts at $1,000 (advertised up to $5,000 for select self-funded startups with a paid AWS account and live website); Portfolio tier lists up to $200K with an Activate Provider Org ID, subject to approval.",
+        applyLink: "https://aws.amazon.com/startups/credits/",
         contactLink: "https://aws.amazon.com/aws-startups/learn/everything-you-need-to-know-about-aws-activate-credits/",
         contactLabel: "Official Activate Guide & Support",
-        verifiedDate: "2026-12-09",
+        verifiedDate: "2026-12-10",
         sourceStatus: "Provider page checked",
         eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
         eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
@@ -206,20 +218,20 @@
         eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
         eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
         maxNumericValue: 350000
-      },
-  {
+     },
+    {
         id: 3,
         company: "Microsoft for Startups Founders Hub",
         category: "Cloud",
         applicationStatus: "Open",
         closedNote: "",
         applicationPath: "Self-Serve",
-        headline: "$1K instant → $5K verified (Self-serve) • up to $150K–$200K (Investor-backed)",
-        summary: "Self-serve path gives $1,000 with no application and up to $5,000 after business verification. Investor-backed startups unlock up to $150K–$200K progressively.",
+        headline: "$1K initial → up to $5K verified (Self-serve) • up to $150K–$200K (Investor-backed)",
+        summary: "Self-serve track lists $1,000 initially and up to $5,000 after business verification, subject to approval. Investor-backed startups may qualify for up to $150K–$200K progressively.",
         applyLink: "https://foundershub.startups.microsoft.com/login",
         contactLink: "https://foundershubsupportcenter.powerappsportals.com/",
         contactLabel: "Founders Hub Support Center",
-        verifiedDate: "2026-12-09",
+        verifiedDate: "2026-12-10",
         sourceStatus: "Provider page checked",
         eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
         eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
@@ -245,39 +257,39 @@
         eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India"],
         maxNumericValue: 120000
       },
-      {
+    {
         id: 5,
-        company: "DigitalOcean Hatch",
+        company: "DigitalOcean Hatch (Startups Program)",
         category: "Cloud",
-        applicationStatus: "Open",
-        closedNote: "",
-        applicationPath: "Partner Org ID / Referral",
-        headline: "Up to $10,000 in infrastructure credits for 12 months",
-        summary: "Designed for developer-led startups needing simple droplets, managed Kubernetes, and GPU instances. Requires accelerator, incubator, or VC partner referral.",
-        applyLink: "https://www.digitalocean.com/hatch",
+        applicationStatus: "Temporarily Closed",
+        closedNote: "New applications paused while DigitalOcean prepares an updated startup program for early 2027.",
+        applicationPath: "Self-Serve",
+        headline: "Applications paused until early 2027 (Previously 12 mo credits)",
+        summary: "DigitalOcean has temporarily paused new Hatch/Startups applications ahead of a redesigned program launching in early 2027; existing members retain their benefits per program terms.",
+        applyLink: "https://www.digitalocean.com/startups",
         contactLink: "https://www.digitalocean.com/company/contact",
-        contactLabel: "DigitalOcean Contact Page",
-        verifiedDate: "2026-12-08",
-        sourceStatus: "Secondary source",
-        eligibleStages: ["Idea / Pre-seed", "Seed"],
-        eligibleBacking: ["Accelerator", "VC-backed"],
+        contactLabel: "DigitalOcean Contact & Support",
+        verifiedDate: "2026-12-10",
+        sourceStatus: "Provider page checked",
+        eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
+        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
         eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
         maxNumericValue: 10000
       },
-      {
+     {
         id: 6,
         company: "Cloudflare for Startups",
-        category: "Security",
+        category: "Cloud",
         applicationStatus: "Open",
         closedNote: "",
         applicationPath: "Self-Serve",
-        headline: "$10K self-funded • up to $350K via partner + free WAF/DDoS",
-        summary: "Includes free Enterprise DDoS, WAF, and bot protection on all tiers, plus $10K (bootstrapped) to $350K (VC/accelerator-backed) in Workers, Pages, and R2 credits.",
+        headline: "$10K–$350K advertised tiers (12 months • excludes Workers AI)",
+        summary: "Lists tiers from $10K (bootstrapped/early) up to $350K (VC-backed) in Cloudflare infrastructure credits for 1 year, subject to approval. Effective Dec 1, 2026, Workers AI and AI Gateway are excluded.",
         applyLink: "https://www.cloudflare.com/startups/",
-        contactLink: "https://www.cloudflare.com/lp/startups/",
-        contactLabel: "Startup Program Inquiry",
-        verifiedDate: "2026-12-08",
-        sourceStatus: "Secondary source",
+        contactLink: "https://www.cloudflare.com/en-gb/lp/startups/",
+        contactLabel: "Cloudflare Startups FAQ",
+        verifiedDate: "2026-12-10",
+        sourceStatus: "Provider page checked",
         eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
         eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
         eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
@@ -321,22 +333,22 @@
         eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
         maxNumericValue: 10000
       },
-      {
+    {
         id: 7,
         company: "Claude Startups (Anthropic)",
         category: "AI Models",
         applicationStatus: "Temporarily Closed",
-        closedNote: "Cohort full — Anthropic paused new applications on Oct 13, 2026. Subscribe on their page for the next cohort (or use AWS Activate credits on Bedrock in the meantime).",
-        applicationPath: "Self-Serve",
-        headline: "$1K API + 1 yr Claude Team (Bootstrapped) • up to $100K (VC-backed)",
-        summary: "Expanded Oct 2026 to include bootstrapped startups (<5 yrs old) with $1K Console API credits + 5 Claude Team seats for 1 yr, plus up to $100K via partner VCs.",
+        closedNote: "Public cohort is full (paused Oct 2026); VC-backed teams may apply via partner VCs.",
+        applicationPath: "Partner Org ID / Referral",
+        headline: "Public cohort full • up to $100K advertised tier via partner VCs",
+        summary: "Self-serve cohort intake is currently paused, while startups backed by Anthropic partner VCs may apply for up to $100K in Claude API credits through their investor, subject to partner terms.",
         applyLink: "https://claude.com/programs/startups",
-        contactLink: "https://support.anthropic.com/",
-        contactLabel: "Anthropic Help Center",
-        verifiedDate: "2026-12-08",
+        contactLink: "https://support.claude.com/",
+        contactLabel: "Anthropic Support Center",
+        verifiedDate: "2026-12-10",
         sourceStatus: "Provider page checked",
         eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
-        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        eligibleBacking: ["Accelerator", "VC-backed"],
         eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
         maxNumericValue: 100000
       },
@@ -454,38 +466,38 @@
         eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
         maxNumericValue: 18000
       },
-      {
+     {
         id: 14,
         company: "Salesforce Startup Program (Launch / Pro Suite)",
         category: "Sales & Support",
         applicationStatus: "Open",
         closedNote: "",
         applicationPath: "Self-Serve",
-        headline: "Free Starter Suite for up to 10 users • steep Year-1 CRM discounts",
-        summary: "Includes free CRM licenses for small teams, discounted Sales/Service Cloud seats, Slack Pro credits, and AppExchange GTM mentorship.",
+        headline: "Free Starter Suite tier (up to 10 users) • Year-1 CRM discounts",
+        summary: "Lists free CRM licenses for small teams, discounted Sales/Service Cloud seats, Slack Pro credits, and AppExchange GTM mentorship, subject to program approval.",
         applyLink: "https://invite.salesforce.com/launchpad",
         contactLink: "https://www.salesforce.com/form/contact/contactme/",
         contactLabel: "Salesforce Contact Sales",
-        verifiedDate: "2026-12-09",
+        verifiedDate: "2026-12-10",
         sourceStatus: "Provider page checked",
         eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
         eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
         eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
         maxNumericValue: 12000
       },
-      {
-        id: 15,
+     {
+        id: 12,
         company: "Intercom Early Stage Program",
         category: "Sales & Support",
         applicationStatus: "Open",
         closedNote: "",
         applicationPath: "Self-Serve",
-        headline: "93% off Year 1 ($65/mo) • 50% off Year 2 • 25% off Year 3 + 300 Fin AI outcomes/mo",
-        summary: "Includes 6 full seats, 6 Copilot seats, Pro add-on, and 300 free Fin AI outcomes/month in Year 1. Eligible startups must have raised up to $10M and have fewer than 15 employees.",
+        headline: "Up to 93% off Year 1 ($65/mo) + 1 yr Fin AI • 50% Y2 / 25% Y3",
+        summary: "Listed for startups under $10M raised and fewer than 15 employees. Advertises 6 Advanced seats, 400 monthly Fin AI/Voice outcomes in Year 1, then 50% off Year 2 and 25% off Year 3, subject to eligibility.",
         applyLink: "https://www.intercom.com/early-stage",
-        contactLink: "https://www.intercom.com/help/",
-        contactLabel: "Intercom Help & Support",
-        verifiedDate: "2026-12-08",
+        contactLink: "https://www.intercom.com/help/en/articles/15359850-early-stage-program",
+        contactLabel: "Intercom Early Stage Rules",
+        verifiedDate: "2026-12-10",
         sourceStatus: "Provider page checked",
         eligibleStages: ["Idea / Pre-seed", "Seed", "Series A"],
         eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
@@ -549,7 +561,7 @@
         eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
         maxNumericValue: 200000
       },
-    {
+{
         id: 18,
         company: "Snowflake for Startups",
         category: "Data & Analytics",
@@ -557,11 +569,11 @@
         closedNote: "",
         applicationPath: "Partner Org ID / Referral",
         headline: "Amount not published (Third-party sites quote conflicting figures)",
-        summary: "Snowflake's startup page offers free usage on a startup's first contract via partner VCs or its Startup Accelerator without publishing a fixed dollar cap.",
+        summary: "Snowflake's startup page describes free usage on a startup's first contract via partner VCs or its Startup Accelerator without publishing a fixed dollar cap.",
         applyLink: "https://www.snowflake.com/en/why-snowflake/startup-program/",
         contactLink: "https://www.snowflake.com/en/contact/",
         contactLabel: "Snowflake Contact Sales",
-        verifiedDate: "2026-12-09",
+        verifiedDate: "2026-12-10",
         sourceStatus: "Sources conflict",
         eligibleStages: ["Seed", "Series A"],
         eligibleBacking: ["Accelerator", "VC-backed"],
@@ -587,24 +599,24 @@
         eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
         maxNumericValue: 15000
       },
-     {
-        id: 20,
-        company: "Supabase Startup Credits",
-        category: "Databases",
+   {
+        id: 18,
+        company: "Snowflake for Startups",
+        category: "Data & Analytics",
         applicationStatus: "Open",
         closedNote: "",
         applicationPath: "Partner Org ID / Referral",
-        headline: "Free tier ($0/mo) • Partner VC/accelerator credits ($300–$3,000+)",
-        summary: "Supabase's standalone startup credit page was retired; startup credits are now redeemed through partner VCs/accelerators (e.g., YC), while early teams can start on the $0 Free Plan.",
-        applyLink: "https://supabase.com/pricing",
-        contactLink: "https://supabase.com/support",
-        contactLabel: "Supabase Support",
-        verifiedDate: "2026-12-09",
-        sourceStatus: "Provider page checked",
-        eligibleStages: ["Idea / Pre-seed", "Seed"],
-        eligibleBacking: ["Bootstrapped", "Accelerator", "VC-backed"],
+        headline: "Amount not published (Third-party sites quote conflicting figures)",
+        summary: "Snowflake's startup page describes free usage on a startup's first contract via partner VCs or its Startup Accelerator without publishing a fixed dollar cap.",
+        applyLink: "https://www.snowflake.com/en/why-snowflake/startup-program/",
+        contactLink: "https://www.snowflake.com/en/contact/",
+        contactLabel: "Snowflake Contact Sales",
+        verifiedDate: "2026-12-10",
+        sourceStatus: "Sources conflict",
+        eligibleStages: ["Seed", "Series A"],
+        eligibleBacking: ["Accelerator", "VC-backed"],
         eligibleRegions: ["Global", "Singapore", "Malaysia", "Southeast Asia", "India", "US"],
-        maxNumericValue: 3000
+        maxNumericValue: 0
       },
       {
         id: 21,
@@ -1033,7 +1045,7 @@
         badge: "Bootstrapped Friendly",
         steps: [
           "1. Start with Microsoft Founders Hub ($1K instant with no application, scaling to $5K after business verification for Azure + OpenAI API credits).",
-          "2. Claim Google Cloud Start ($2,000 confirmed) or AWS Activate Founders ($1,000–$5,000) for core production hosting and containers.",
+          "2. Claim Google Cloud Start ($2,000) or AWS Activate Founders (Up to $5,000) for core production hosting and containers.",
           "3. Use Alibaba Cloud Model Studio (1M free tokens per Qwen model) or DeepSeek API (5M free tokens) for low-cost AI workloads.",
           "4. Layer PostHog ($50K analytics credits) + Mixpanel ($145K event value) + Notion (3 months free Business Plan) so analytics and docs cost $0 in Year 1."
         ]
@@ -1223,10 +1235,10 @@
         : `Showing all ${totalMatching} offers`;
 
       document.getElementById("cardsGrid").innerHTML = visibleDeals.map(deal => {
-       const freshLabel = deal.ageDays === 0 ? "Verified today" :
-                        deal.ageDays === 1 ? "Verified yesterday" :
-                        deal.ageDays > 90 ? `Stale (${deal.ageDays}d ago)` :
-                        `Verified ${deal.ageDays}d ago`;
+      const freshLabel = deal.ageDays === 0 ? "Verified today" :
+                           deal.ageDays === 1 ? "Verified yesterday" :
+                           deal.ageDays > 90 ? `Stale (${deal.ageDays}d ago)` :
+                           `Verified ${deal.ageDays}d ago`;
 
         const freshBadgeClass = deal.ageDays > 90
           ? "bg-amber-50 text-amber-700"
